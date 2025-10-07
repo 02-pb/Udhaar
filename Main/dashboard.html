@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udhaar Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=ITC Bauhaus&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ovo&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&family=Libre+Baskerville:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+ /* Updated Theme to Match Inventory - Optimized */
+:root {
+    --blue: #2563EB;
+    --green: #16A34A;
+    --gold: #B86B45;
+    --gold-dark: #A55C38;
+    --gold-light: #D4A574;
+    --dark: #1F2937;
+    --dark-light: #374151;
+    --muted: #F3F4F6;
+    --muted-dark: #E5E7EB;
+    --card: #FFFFFF;
+    --low-stock: #f59e0b;
+    --out-of-stock: #ef4444;
+    --sufficient-stock: #10b981;
+    --sidebar-width: 250px;
+    --transition-speed: 0.3s;
+    --transition-bounce: cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 10px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 20px rgba(0,0,0,0.12);
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-serif: 'Libre Baskerville', serif;
+}
+
+/* Reset and Base Styles */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--dark);
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+body::-webkit-scrollbar {
+  display: none;
+}
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5em;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: color 0.2s ease;
+}
+
+/* Navigation Bar */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    height: 80px;
+    backdrop-filter: blur(10px);
+}
+
+.logo { 
+    display: flex; 
+    gap: 5px; 
+    align-items: center; 
+}
+
+.logo img { 
+    height: 44px; 
+    width: 44px; 
+    border-radius: var(--border-radius); 
+    object-fit: cover;
+}
+
+.logo h1 { 
+    font-family: 'Josefin Sans', sans-serif; 
+    margin: 0; 
+    font-size: 20px; 
+    color: #fff; 
+    font-weight: 700;
+}
+
+.bauhaus-text .la {
+    font-family: 'ITC Bauhaus','Seasons', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    color: var(--gold-light);
+    position: relative;
+}
+
+.bauhaus-text .ma {
+    font-family: 'Kaushan Script', cursive;
+    font-weight: 400;
+    color: var(--gold);
+    position: relative;
+}
+
+/* User Profile */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: var(--font-body);
+    position: relative;
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.2s ease;
+}
+
+.user-profile:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.user-profile .profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: var(--shadow-sm);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    width: 200px;
+    padding: 8px 0;
+    margin-top: 8px;
+    display: none;
+    z-index: 1001;
+    border: 1px solid var(--muted-dark);
+}
+
+.user-dropdown.show {
+    display: block;
+    animation: dropdownFadeIn 0.2s var(--transition-bounce);
+}
+
+.user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: var(--dark);
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-dropdown a:hover {
+    background-color: var(--muted);
+    color: var(--gold);
+    padding-left: 24px;
+}
+
+.user-dropdown a i {
+    width: 16px;
+    text-align: center;
+}
+
+/* Notification Bell */
+.notification-bell {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-right: -1040px;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    background: rgba(255,255,255,0.1);
+}
+
+.notification-bell:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+}
+
+.notification-count {
+    background: var(--out-of-stock);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    font-weight: bold;
+    border: 2px solid var(--dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 20px;
+    color: white;
+    z-index: 1002;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.menu-icon:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Main Container */
+.main-container {
+    display: flex;
+    width: 100%;
+    padding-top: 80px;
+    position: relative;
+    min-height: calc(100vh - 80px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--card) 0%, #fcfcfc 100%);
+    padding: 20px 0;
+    box-shadow: var(--shadow-lg);
+    position: fixed;
+    left: 0;
+    top: 80px;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform var(--transition-speed) var(--transition-bounce);
+    z-index: 999;
+    overflow-y: auto;
+    border-right: 1px solid var(--muted-dark);
+}
+
+.sidebar.visible {
+    transform: translateX(0);
+}
+
+.sidebar h2 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+    padding: 0 20px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0 20px;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 6px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: all 0.3s var(--transition-bounce);
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+.sidebar li a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.sidebar li a:hover {
+    background-color: var(--muted);
+    color: var(--gold);
+    border-color: var(--muted-dark);
+    transform: translateX(4px);
+}
+
+.sidebar li a:hover i {
+    transform: scale(1.1);
+}
+
+.sidebar li a.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: #fff;
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    margin-left: 0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: margin-left var(--transition-speed) var(--transition-bounce);
+    width: 100%;
+    min-height: calc(100vh - 80px);
+}
+
+.content-area.shifted {
+    margin-left: 0;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard-header h1 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.welcome-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.date-time {
+    color: #6B7280;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.today-tip {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    color: #92400E;
+    padding: 14px 18px;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    border-left: 4px solid var(--low-stock);
+    max-width: 320px;
+    box-shadow: var(--shadow-sm);
+    font-weight: 500;
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: all 0.3s var(--transition-bounce);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--muted-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dark) 100%);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card h3 {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: #666;
+    font-weight: 600;
+}
+
+.card .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-family: 'Josefin Sans', sans-serif;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.card.given .value {
+    color: var(--out-of-stock);
+}
+
+.card.received .value {
+    color: var(--sufficient-stock);
+}
+
+.card .trend {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.trend.up {
+    color: var(--sufficient-stock);
+}
+
+.trend.down {
+    color: var(--out-of-stock);
+}
+
+/* Content Layout */
+.content { 
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 24px; 
+}
+
+.section-card {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    padding: 24px;
+    overflow: hidden;
+    min-height: 320px;
+    border: 1px solid var(--muted-dark);
+    transition: box-shadow 0.3s ease;
+}
+
+.section-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.section-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--muted);
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* Pending Payments */
+.payment-list { 
+    list-style: none;
+}
+
+.payment-list li {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 16px 0; 
+    border-bottom: 1px solid var(--muted); 
+    font-size: 0.95rem;
+    gap: 12px;
+    flex-wrap: wrap;
+    transition: background-color 0.2s ease;
+    border-radius: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.payment-list li:hover {
+    background-color: var(--muted);
+}
+
+.payment-list li:last-child { 
+    border-bottom: none; 
+}
+
+.due-date { 
+    font-style: italic; 
+    font-size: 0.85rem; 
+    color: #6B7280;
+    min-width: 120px;
+    font-weight: 500;
+}
+
+.due-today { 
+    color: var(--out-of-stock); 
+    font-weight: bold; 
+}
+
+.overdue {
+    color: var(--out-of-stock);
+    font-weight: bold;
+}
+
+.reminder-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border: none; 
+    color: #fff;
+    padding: 8px 16px; 
+    border-radius: 6px;
+    cursor: pointer; 
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.reminder-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.view-all { 
+    display: block; 
+    text-align: right; 
+    margin-top: 16px; 
+    font-size: 0.9rem; 
+    color: var(--gold);
+    font-weight: 600;
+    padding: 8px 0;
+    transition: color 0.2s ease;
+}
+
+.view-all:hover {
+    color: var(--gold-dark);
+}
+
+/* Quick Actions */
+.action-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 16px; 
+}
+
+.action-btn {
+    padding: 20px 16px; 
+    border: 1px solid var(--muted-dark);
+    border-radius: var(--border-radius); 
+    background: linear-gradient(135deg, #fdfdfd 0%, #f8f9fa 100%);
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 0.9rem;
+    transition: all 0.3s var(--transition-bounce);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    min-height: 100px;
+    color: var(--dark);
+}
+
+.action-btn:hover { 
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: #fff; 
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gold);
+}
+
+.action-btn i {
+    font-size: 1.8rem;
+    transition: transform 0.2s ease;
+}
+
+.action-btn:hover i {
+    transform: scale(1.1);
+}
+
+/* Bottom Section */
+.bottom { 
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 24px; 
+}
+
+.transaction-list { 
+    list-style: none;
+}
+
+.transaction-list li {
+    padding: 14px 0; 
+    border-bottom: 1px solid var(--muted); 
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.5;
+    transition: background-color 0.2s ease;
+    border-radius: 6px;
+    padding-left: 8px;
+}
+
+.transaction-list li:hover {
+    background-color: var(--muted);
+}
+
+.transaction-list li:before {
+    content: "•";
+    color: var(--gold);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+}
+
+/* Alerts */
+.alert { 
+    padding: 16px; 
+    margin-bottom: 16px; 
+    border-radius: var(--border-radius); 
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid;
+    transition: all 0.2s ease;
+}
+
+.alert:hover {
+    transform: translateX(4px);
+}
+
+.alert:last-child {
+    margin-bottom: 0;
+}
+
+.low-stock { 
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); 
+    border-color: var(--low-stock); 
+    color: #92400E;
+}
+
+.payment-due { 
+    background: linear-gradient(135deg, #FEF2F2 0%, #FECACA 100%); 
+    border-color: var(--out-of-stock); 
+    color: #991B1B;
+}
+
+.success {
+    background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+    border-color: var(--sufficient-stock);
+    color: #065F46;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #6B7280;
+    background: var(--card);
+    border-top: 1px solid var(--muted);
+    margin-top: 40px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--muted-dark);
+}
+
+footer a {
+    color: var(--gold);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--gold-dark);
+    text-decoration: underline;
+}
+
+/* Modal System */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    display: none;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal.show { 
+    display: flex;
+    animation: modalFadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    padding: 32px;
+    border-radius: var(--border-radius);
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--muted-dark);
+}
+
+.modal-content h3 {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.2s ease;
+    background: none;
+    border: none;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.modal-content .close:hover {
+    color: var(--dark);
+    background-color: var(--muted);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.modal-content input, .modal-content select, .modal-content textarea {
+    padding: 14px;
+    border: 1px solid var(--muted-dark);
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: var(--card);
+}
+
+.modal-content input:focus, .modal-content select:focus, .modal-content textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 107, 69, 0.1);
+}
+
+.save-button {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s ease;
+    width: 100%;
+    font-size: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.save-button:hover {
+    background: linear-gradient(135deg, #111827 0%, var(--dark) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 16px 20px;
+    border-radius: var(--border-radius);
+    color: white;
+    box-shadow: var(--shadow-lg);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateX(150%);
+    transition: transform 0.3s var(--transition-bounce);
+    max-width: 400px;
+    border-left: 4px solid;
+    backdrop-filter: blur(10px);
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: linear-gradient(135deg, var(--sufficient-stock) 0%, #0da271 100%);
+    border-left-color: #0c8f63;
+}
+
+.toast.error {
+    background: linear-gradient(135deg, var(--out-of-stock) 0%, #dc2626 100%);
+    border-left-color: #b91c1c;
+}
+
+.toast.info {
+    background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
+    border-left-color: #1e40af;
+}
+
+.toast.warning {
+    background: linear-gradient(135deg, var(--low-stock) 0%, #d97706 100%);
+    border-left-color: #b45309;
+}
+
+/* Notification System */
+.notification-center {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 380px;
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    z-index: 10000;
+    display: none;
+    max-height: 500px;
+    overflow: hidden;
+    border: 1px solid var(--muted-dark);
+}
+
+.notification-center.show {
+    display: block;
+    animation: slideIn 0.3s var(--transition-bounce);
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--muted);
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: white;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.close-notifications {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: white;
+    background: none;
+    border: none;
+    transition: transform 0.2s ease;
+}
+
+.close-notifications:hover {
+    transform: scale(1.1);
+}
+
+.notification-list {
+    padding: 16px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--muted);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--muted-dark);
+}
+
+.notification-item:hover {
+    background: var(--muted-dark);
+    transform: translateX(-4px);
+    box-shadow: var(--shadow-sm);
+}
+
+.notification-item.unread {
+    background: #fff3cd;
+    border-left-color: var(--low-stock);
+}
+
+.notification-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: 0.95rem;
+}
+
+.notification-message {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.notification-meta {
+    font-size: 0.8rem;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-claim-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.review-claim-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Button Styles */
+.confirmation-actions, .final-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: flex-end;
+}
+
+.btn-success, .btn-danger, .btn-secondary {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--sufficient-stock) 0%, #0da271 100%);
+    color: white;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #0da271 0%, #0c8f63 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--out-of-stock) 0%, #dc2626 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #495057 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalFadeIn {
+    from { 
+        opacity: 0; 
+        transform: scale(0.9);
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 980px) {
+    .content, .bottom { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .action-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .today-tip {
+        max-width: 100%;
+    }
+    
+    .notification-center {
+        width: 320px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .summary-cards { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .content-area {
+        padding: 20px;
+    }
+    
+    .nav {
+        padding: 15px 20px;
+    }
+    
+    .dashboard-header .welcome-text {
+        font-size: 1.5rem;
+    }
+    
+    .section-card {
+        padding: 20px;
+    }
+    
+    .payment-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .reminder-btn {
+        align-self: stretch;
+        text-align: center;
+    }
+    
+    .notification-center {
+        width: calc(100% - 40px);
+        right: 20px;
+        left: 20px;
+    }
+    
+    .modal-content {
+        padding: 24px;
+    }
+}
+
+@media (min-width: 981px) {
+    .sidebar.visible {
+        transform: translateX(0);
+    }
+    .content-area.shifted {
+        margin-left: var(--sidebar-width);
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .user-profile span:not(.profile-icon) {
+        display: none;
+    }
+    
+    .card .value {
+        font-size: 1.8rem;
+    }
+    
+    .modal-content {
+        padding: 20px;
+    }
+    
+    .notification-bell span:not(.notification-count) {
+        display: none;
+    }
+    
+    .confirmation-actions, .final-actions {
+        flex-direction: column;
+    }
+    
+    .btn-success, .btn-danger, .btn-secondary {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="nav">
+        <div class="logo">
+            <span class="menu-icon" id="menu-icon">☰</span>
+            <img src="/Main/assets/logo2.png" alt="Udhaar logo">
+            <h1 class="bauhaus-text"><span class="la">Udhaa</span><span class="ma">R</span></h1>
+        </div>
+        <div class="user-profile" id="user-profile">
+            <span class="profile-icon">👤</span>
+            <span id="user-name">Ramesh Ji</span>
+            <div class="user-dropdown" id="user-dropdown">
+                <a href="/Main/support.html"><i class="fas fa-user"></i> Profile</a>
+                <a href="/Main/setting.html"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification System -->
+    <div id="notification-center" class="notification-center">
+        <div class="notification-header">
+            <h3>Pending Claims</h3>
+            <button class="close-notifications">&times;</button>
+        </div>
+        <div class="notification-list" id="notification-list">
+            <div style="text-align: center; padding: 20px; color: #666;">
+                <div class="loading" style="display: inline-block;"></div>
+                Loading notifications...
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Confirmation Modal -->
+    <div id="claim-confirmation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Confirm Udhaar Claim</h3>
+            <div id="claim-details">
+                <!-- Claim details will be populated here -->
+            </div>
+            <div class="confirmation-actions">
+                <button id="confirm-claim-btn" class="btn-success">Confirm</button>
+                <button id="reject-claim-btn" class="btn-danger">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Confirmation Modal -->
+    <div id="final-confirmation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Are you sure?</h3>
+            <p id="final-confirmation-message"></p>
+            <div class="final-actions">
+                <button id="final-confirm-btn" class="btn-success">Yes, I'm sure</button>
+                <button id="final-cancel-btn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <h2 id="shop-name">UDHAAR</h2>
+            <ul>
+                <li><a href="/Main/dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/Main/udhaar.html" class="sidebar-item"><i class="fas fa-credit-card"></i> Udhaar</a></li>
+                <li><a href="/Main/inventory.html" class="sidebar-item"><i class="fas fa-boxes"></i> Inventory</a></li>
+                <li><a href="/Main/report.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                <li><a href="/Main/search.html" class="sidebar-item"><i class="fas fa-search"></i> Search</a></li>
+                <li><a href="/Main/setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area" id="content-area">
+            <div class="dashboard-header">
+                <div class="header-info">
+                    <div class="welcome-text" id="welcome-text">Welcome back, Ramesh Ji 👋</div>
+                    <div class="date-time" id="date-time">Tuesday, 9 September 2025 | 18:35 IST</div>
+                </div>
+                <div class="today-tip">💡 Today's Tip: Send reminders 3 days before due date</div>
+            </div>
+            
+            <div class="summary-cards">
+                <div class="card given">
+                    <h3>Total Amount Given Today</h3>
+                    <span class="value" id="given-today">₹ 0</span>
+                    <div class="trend up">↑ 10% from yesterday</div>
+                </div>
+                <div class="card received">
+                    <h3>Payments Received Today</h3>
+                    <span class="value" id="received-today">₹ 0</span>
+                    <div class="trend up">↑ 5% from yesterday</div>
+                </div>
+                <div class="card">
+                    <h3>Net Payment Balance</h3>
+                    <span class="value" id="net-balance">₹ 0</span>
+                    <div class="trend up">↑ 2% from yesterday</div>
+                </div>
+                <div class="card">
+                    <h3>Active Customers</h3>
+                    <span class="value" id="active-customers">0</span>
+                    <div class="trend up">↑ 3 from last week</div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <!-- Pending Payments -->
+                <div class="section-card">
+                    <h2>Pending Payments</h2>
+                    <ul class="payment-list" id="pending-payments">
+                        <li>
+                            <span>Loading...</span>
+                        </li>
+                    </ul>
+                    <a href="/Main/udhaar.html" class="view-all">View All Pending →</a>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="section-card">
+                    <h2>Quick Actions</h2>
+                    <div class="action-grid">
+                        <button class="action-btn" onclick="location.href='/Main/udhaar.html'">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Add Customer</span>
+                        </button>
+                        <button class="action-btn" id="add-transaction-btn">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Add Transaction</span>
+                        </button>
+                        <button class="action-btn" onclick="location.href='/Main/inventory.html'">
+                            <i class="fas fa-box"></i>
+                            <span>Add Stock Item</span>
+                        </button>
+                        <button class="action-btn" onclick="location.href='/Main/report.html'">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Generate Report</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom">
+                <!-- Recent Transactions -->
+                <div class="section-card">
+                    <h2>Recent Transactions</h2>
+                    <ul class="transaction-list" id="recent-transactions">
+                        <li>Loading recent transactions...</li>
+                    </ul>
+                </div>
+                
+                <!-- Alerts -->
+                <div class="section-card" id="alerts-container">
+                    <h2>Notifications & Alerts</h2>
+                    <div class="alert low-stock">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>Loading alerts...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                © 2025 Udhaar | <a href="/Main/report.html">Reports</a> | <a href="/Main/inventory.html">Inventory</a> | <a href="#">Profile</a> | <a href="#">Help & Support</a>
+            </footer>
+        </main>
+    </div>
+    
+    <!-- Add Transaction Modal -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Transaction</h3>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="select-customer">Select Customer</label>
+                    <select id="select-customer" required>
+                        <option value="">Select Customer</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="save-button">
+                    <span id="submit-text">Save Transaction</span>
+                    <span id="submit-loading" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+<script>
+const API_BASE = "http://localhost:4000/api";
+
+// Authentication check
+let authToken = localStorage.getItem('authToken');
+let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+if (!authToken || !currentUser) {
+    showToast('Please login to access dashboard', 'error');
+    setTimeout(() => window.location.href = '/Main/index.html', 2000);
+}
+
+// Normalize user data
+if (currentUser && !currentUser._id && currentUser.id) {
+    currentUser._id = currentUser.id;
+}
+
+// Claim Management System
+let pendingClaims = [];
+let currentClaimId = null;
+let currentAction = null;
+
+async function apiCall(endpoint, options = {}) {
+    try {
+        const response = await fetch(`${API_BASE}${endpoint}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${authToken}`,
+                ...options.headers,
+            },
+            ...options,
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            showToast('Session expired. Please login again.', 'error');
+            setTimeout(() => window.location.href = '/Main/index.html', 2000);
+            throw new Error('Authentication failed');
+        }
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || `HTTP error! status: ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error(`API Call failed for ${endpoint}:`, error);
+        throw error;
+    }
+}
+
+function updateDateTime() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateStr = now.toLocaleDateString('en-IN', options);
+    const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    document.getElementById('date-time').textContent = `${dateStr} | ${timeStr} IST`;
+}
+
+function updateWelcomeMessage() {
+    if (currentUser && currentUser.ownerName) {
+        document.getElementById('welcome-text').textContent = `Welcome back, ${currentUser.ownerName} 👋`;
+        document.getElementById('user-name').textContent = currentUser.ownerName;
+        document.getElementById('shop-name').textContent = currentUser.shopName || 'UDHAAR';
+    }
+}
+
+async function loadDashboardData() {
+    try {
+        const dashboardData = await apiCall(`/dashboard?t=${Date.now()}`);
+        updateSummaryCards(dashboardData);
+        updatePendingPayments(dashboardData.transactions || []);
+        updateRecentTransactions(dashboardData.transactions || []);
+        updateAlerts(dashboardData.inventory || [], dashboardData.transactions || []);
+    } catch (error) {
+        console.error('Error loading dashboard data:', error);
+        showToast('Error loading dashboard data.', 'error');
+    }
+}
+
+function updateSummaryCards(dashboardData) {
+    try {
+        const { totalGivenToday = 0, totalReceivedToday = 0, activeCustomers = 0 } = dashboardData;
+        const netBalance = totalGivenToday - totalReceivedToday;
+
+        document.getElementById('given-today').textContent = `₹ ${totalGivenToday.toLocaleString('en-IN')}`;
+        document.getElementById('received-today').textContent = `₹ ${totalReceivedToday.toLocaleString('en-IN')}`;
+        document.getElementById('net-balance').textContent = `${netBalance >= 0 ? '₹ ' + netBalance.toLocaleString('en-IN') : '-₹ ' + Math.abs(netBalance).toLocaleString('en-IN')}`;
+        document.getElementById('active-customers').textContent = activeCustomers;
+
+        document.querySelectorAll(".card .trend").forEach(el => el.style.display = "none");
+    } catch (error) {
+        console.error('Error updating summary cards:', error);
+    }
+}
+
+function updatePendingPayments(transactions = []) {
+    const pendingList = document.getElementById("pending-payments");
+    if (!pendingList) return;
+    pendingList.innerHTML = "";
+
+    try {
+        // Filter pending or confirmed
+        const pendingOnly = transactions.filter(
+            tx => tx && (tx.status === "pending" || tx.status === "confirmed")
+        );
+
+        if (!pendingOnly.length) {
+            pendingList.innerHTML = `<li><span style="color:#6B7280;font-style:italic;">No pending payments</span></li>`;
+            return;
+        }
+
+        // Sort by date (optional)
+        pendingOnly.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+        pendingOnly.slice(0, 4).forEach(tx => {
+            const fromId = tx.fromUser?._id || tx.fromUser;
+            const toId = tx.toUser?._id || tx.toUser;
+            const userId = currentUser._id?.toString();
+
+            let label = "";
+            let customerName = "";
+            
+            // 🟢 Condition: who is current user?
+            if (fromId === userId) {
+                label = "Pending (to receive)";
+                customerName = tx.toUserName || "Customer";
+            } else if (toId === userId) {
+                label = "Owed (to pay)";
+                customerName = tx.fromUserName || "Customer";
+            } else {
+                // not relevant transaction (skip)
+                return;
+            }
+
+            const amount = Number(tx.amount) || 0;
+            const createdAt = tx.createdAt ? new Date(tx.createdAt) : new Date();
+            const dueDate = new Date(createdAt);
+            dueDate.setDate(dueDate.getDate() + 30);
+
+            const today = new Date();
+            const daysUntilDue = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+            const dueText =
+                daysUntilDue < 0
+                    ? `Overdue ${Math.abs(daysUntilDue)} days`
+                    : daysUntilDue === 0
+                    ? "Due today"
+                    : `Due in ${daysUntilDue} days`;
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <span>${customerName}</span>
+                <span>₹${amount.toLocaleString("en-IN")}</span>
+                <span class="due-date">${label} – ${dueText}</span>
+                <button class="reminder-btn" data-customer="${customerName}" data-amount="${amount}">
+                    Send Reminder
+                </button>
+            `;
+            pendingList.appendChild(li);
+        });
+    } catch (error) {
+        console.error("❌ Error updating pending payments:", error);
+        pendingList.innerHTML = `<li><span style="color:#EF4444;font-style:italic;">Error loading payments</span></li>`;
+    }
+}
+
+async function updateRecentTransactions(transactions = []) {
+    const transactionList = document.getElementById("recent-transactions");
+    if (!transactionList) return;
+    transactionList.innerHTML = "";
+
+    try {
+        if (!transactions || !transactions.length) {
+            transactionList.innerHTML = `<li><span style="color:#6B7280;font-style:italic;">No recent transactions</span></li>`;
+            return;
+        }
+
+        // Show the 5 most recent transactions
+        const recentTxs = transactions
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .slice(0, 5);
+
+        for (const tx of recentTxs) {
+            const fromId = tx.fromUser?._id || tx.fromUser;
+            const toId = tx.toUser?._id || tx.toUser;
+            const isCredit = fromId?.toString() === currentUser._id?.toString();
+
+            const customerName = isCredit
+                ? (tx.toUserName || 'Customer')
+                : (tx.fromUserName || 'Customer');
+
+            const amount = Number(tx.amount) || 0;
+            const status = tx.status || 'pending';
+            const type = isCredit ? 'gave' : 'received';
+            const date = tx.createdAt ? new Date(tx.createdAt).toLocaleDateString('en-IN') : 'Unknown date';
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <span>You ${type} ₹${amount.toLocaleString("en-IN")} to/from ${customerName} on ${date}</span>
+                <span style="font-size:0.8rem;color:${status === 'confirmed' ? '#10B981' : '#F59E0B'}">${status}</span>
+            `;
+            transactionList.appendChild(li);
+        }
+    } catch (error) {
+        console.error("Error updating recent transactions:", error);
+        transactionList.innerHTML = `<li><span style="color:#EF4444;font-style:italic;">Error loading transactions</span></li>`;
+    }
+}
+
+function updateAlerts(inventory = [], transactions = []) {
+    const alertsContainer = document.getElementById("alerts-container");
+    if (!alertsContainer) return;
+
+    const header = alertsContainer.querySelector('h2');
+    alertsContainer.innerHTML = '';
+    if (header) alertsContainer.appendChild(header);
+
+    try {
+        const lowStockItems = inventory.filter(item => item.stockQty <= (item.minStock || 5));
+        const overduePayments = transactions.filter(tx => {
+            const dueDate = new Date(tx.createdAt || new Date());
+            dueDate.setDate(dueDate.getDate() + 30);
+            return dueDate < new Date();
+        });
+
+        if (lowStockItems.length) {
+            const alertEl = document.createElement("div");
+            alertEl.className = 'alert low-stock';
+            alertEl.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${lowStockItems.length} item(s) running low on stock`;
+            alertsContainer.appendChild(alertEl);
+        }
+
+        if (overduePayments.length) {
+            const alertEl = document.createElement("div");
+            alertEl.className = 'alert payment-due';
+            alertEl.innerHTML = `<i class="fas fa-clock"></i> ${overduePayments.length} payment(s) overdue`;
+            alertsContainer.appendChild(alertEl);
+        }
+
+        if (!lowStockItems.length && !overduePayments.length) {
+            const alertEl = document.createElement("div");
+            alertEl.className = 'alert success';
+            alertEl.innerHTML = `<i class="fas fa-check-circle"></i> All systems running smoothly`;
+            alertsContainer.appendChild(alertEl);
+        }
+    } catch (error) {
+        console.error('Error updating alerts:', error);
+        const alertEl = document.createElement("div");
+        alertEl.className = 'alert success';
+        alertEl.innerHTML = `<i class="fas fa-check-circle"></i> System status unknown`;
+        alertsContainer.appendChild(alertEl);
+    }
+}
+
+async function loadCustomers() {
+    try {
+        const customers = await apiCall('/customers');
+        const select = document.getElementById('select-customer');
+        select.innerHTML = '<option value="">Select Customer</option>';
+
+        customers.forEach(customer => {
+            const option = document.createElement('option');
+            option.value = customer._id;
+            option.textContent = `${customer.shopName} (${customer.ownerName})`;
+            select.appendChild(option);
+        });
+    } catch (error) {
+        console.error('Error loading customers:', error);
+        showToast('Error loading customers', 'error');
+    }
+}
+
+async function handleTransactionFormSubmit(e) {
+    e.preventDefault();
+    
+    const customerId = document.getElementById('select-customer').value;
+    const amount = parseFloat(document.getElementById('amount').value);
+    const notes = document.getElementById('notes').value;
+    
+    if (!customerId || !amount || amount <= 0) {
+        showToast('Please fill all required fields correctly', 'error');
+        return;
+    }
+
+    const submitBtn = document.querySelector('#transaction-form .save-button');
+    const submitText = document.getElementById('submit-text');
+    const submitLoading = document.getElementById('submit-loading');
+    
+    submitText.style.display = 'none';
+    submitLoading.style.display = 'inline-block';
+    
+    try {
+        const transactionData = {
+            fromUser: customerId,
+            toUser: currentUser._id,
+            amount,
+            notes: notes || '',
+            status: 'paid'
+        };
+        
+        await apiCall('/transactions', {
+            method: 'POST',
+            body: JSON.stringify(transactionData)
+        });
+
+        showToast('Transaction added successfully!', 'success');
+        document.getElementById('transaction-form').reset();
+        document.getElementById('transaction-modal').classList.remove('show');
+        
+        // Reload dashboard data
+        loadDashboardData();
+    } catch (error) {
+        console.error('Error adding transaction:', error);
+        showToast('Error adding transaction', 'error');
+    } finally {
+        submitText.style.display = 'inline-block';
+        submitLoading.style.display = 'none';
+    }
+}
+
+// Initialize notification system
+function initNotificationSystem() {
+    // Add notification bell to navbar
+    const nav = document.querySelector('.nav');
+    const notificationBell = document.createElement('div');
+    notificationBell.className = 'notification-bell';
+    notificationBell.innerHTML = `
+        <i class="fas fa-bell"></i>
+        <span class="notification-count" id="notification-count">0</span>
+    `;
+    
+    const userProfile = document.querySelector('.user-profile');
+    nav.insertBefore(notificationBell, userProfile);
+    
+    // Add event listeners
+    notificationBell.addEventListener('click', toggleNotifications);
+    document.querySelector('.close-notifications').addEventListener('click', toggleNotifications);
+    
+    // Load pending claims
+    loadPendingClaimsForUser();
+    
+    // Set up real-time updates
+    setInterval(loadPendingClaimsForUser, 30000);
+}
+
+// Load claims where current user is the buyer
+async function loadPendingClaimsForUser() {
+    try {
+        const response = await apiCall('/transactions/pending-claims');
+        pendingClaims = response;
+        
+        updateNotificationBadge();
+        updateNotificationList();
+        
+        // Show notification if there are new claims
+        if (pendingClaims.length > 0 && !localStorage.getItem('notificationsShown')) {
+            showToast(`You have ${pendingClaims.length} pending claim(s) awaiting your confirmation`, 'info');
+            localStorage.setItem('notificationsShown', 'true');
+        }
+    } catch (error) {
+        console.error('Error loading pending claims:', error);
+    }
+}
+
+function updateNotificationBadge() {
+    const countElement = document.getElementById('notification-count');
+    if (countElement) {
+        countElement.textContent = pendingClaims.length;
+        countElement.style.display = pendingClaims.length > 0 ? 'flex' : 'none';
+    }
+}
+
+function updateNotificationList() {
+    const notificationList = document.getElementById('notification-list');
+    if (!notificationList) return;
+    
+    if (pendingClaims.length === 0) {
+        notificationList.innerHTML = `
+            <div style="text-align: center; padding: 20px; color: #666;">
+                <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                <div>No pending claims</div>
+            </div>
+        `;
+        return;
+    }
+    
+    notificationList.innerHTML = pendingClaims.map(claim => `
+        <div class="notification-item unread" data-claim-id="${claim._id}">
+            <div class="notification-title">Udhaar Claim from ${claim.fromUser?.shopName || 'Seller'}</div>
+            <div class="notification-message">
+                Amount: ₹${claim.amount.toLocaleString('en-IN')}<br>
+                ${claim.items?.[0]?.itemName ? `Items: ${claim.items[0].itemName} (Qty: ${claim.items[0].qty})` : ''}
+            </div>
+            <div class="notification-meta">
+                <span>${formatDate(claim.createdAt)}</span>
+                <button class="review-claim-btn" data-claim-id="${claim._id}">Review</button>
+            </div>
+        </div>
+    `).join('');
+    
+    // Add event listeners to review buttons
+    document.querySelectorAll('.review-claim-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const claimId = btn.getAttribute('data-claim-id');
+            showClaimConfirmation(claimId);
+        });
+    });
+    
+    // Add event listeners to notification items
+    document.querySelectorAll('.notification-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const claimId = item.getAttribute('data-claim-id');
+            showClaimConfirmation(claimId);
+        });
+    });
+}
+
+function toggleNotifications() {
+    const notificationCenter = document.getElementById('notification-center');
+    notificationCenter.classList.toggle('show');
+}
+
+function showClaimConfirmation(claimId) {
+    const claim = pendingClaims.find(c => c._id === claimId);
+    if (!claim) return;
+    
+    currentClaimId = claimId;
+    const modal = document.getElementById('claim-confirmation-modal');
+    const details = document.getElementById('claim-details');
+    
+    details.innerHTML = `
+        <div style="margin-bottom: 15px;">
+            <strong>Seller:</strong> ${claim.fromUser?.shopName || 'Unknown Seller'}<br>
+            <strong>Amount:</strong> ₹${claim.amount.toLocaleString('en-IN')}<br>
+            ${claim.items && claim.items.length > 0 ? `
+                <strong>Items:</strong><br>
+                ${claim.items.map(item => `- ${item.itemName} (Qty: ${item.qty})`).join('<br>')}
+            ` : ''}
+            ${claim.notes ? `<strong>Notes:</strong> ${claim.notes}` : ''}
+        </div>
+        <p>Please confirm or reject this udhaar claim. This action cannot be undone.</p>
+    `;
+    
+    modal.classList.add('show');
+    toggleNotifications();
+}
+
+function showFinalConfirmation(action) {
+    const modal = document.getElementById('final-confirmation-modal');
+    const message = document.getElementById('final-confirmation-message');
+    
+    if (action === 'confirm') {
+        message.textContent = 'Are you sure you want to confirm this udhaar claim? This will create an active udhaar that you need to pay back.';
+    } else {
+        message.textContent = 'Are you sure you want to reject this udhaar claim? This action cannot be undone.';
+    }
+    
+    modal.classList.add('show');
+    document.getElementById('claim-confirmation-modal').classList.remove('show');
+}
+
+// Final confirmation actions
+document.getElementById('final-confirm-btn').addEventListener('click', async () => {
+    try {
+        if (currentAction === 'confirm') {
+            await apiCall(`/transactions/${currentClaimId}/confirm`, {
+                method: 'PUT'
+            });
+            showToast('Udhaar claim confirmed successfully!', 'success');
+        } else {
+            await apiCall(`/transactions/${currentClaimId}/reject`, {
+                method: 'PUT'
+            });
+            showToast('Udhaar claim rejected successfully!', 'success');
+        }
+        
+        // Close modals and refresh data
+        document.getElementById('final-confirmation-modal').classList.remove('show');
+        loadPendingClaimsForUser();
+        
+        // Trigger real-time update
+        triggerRealTimeUpdate();
+        
+    } catch (error) {
+        console.error('Error processing claim:', error);
+        showToast('Error processing claim. Please try again.', 'error');
+    }
+});
+
+document.getElementById('final-cancel-btn').addEventListener('click', () => {
+    document.getElementById('final-confirmation-modal').classList.remove('show');
+    document.getElementById('claim-confirmation-modal').classList.add('show');
+});
+
+// Real-time update simulation
+function triggerRealTimeUpdate() {
+    setTimeout(() => {
+        if (typeof loadDashboardData === 'function') {
+            loadDashboardData();
+        }
+    }, 1000);
+}
+
+// Utility function to format dates
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 
+                         type === 'error' ? 'fa-exclamation-circle' : 
+                         type === 'warning' ? 'fa-exclamation-triangle' : 
+                         'fa-info-circle'}"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.classList.add('show'), 10);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, 4000);
+}
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize UI
+    updateDateTime();
+    updateWelcomeMessage();
+    
+    // Load data
+    loadDashboardData();
+    loadCustomers();
+    
+    // Initialize notification system
+    initNotificationSystem();
+    
+    // Update time every minute
+    setInterval(updateDateTime, 60000);
+    
+    // Sidebar toggle
+    const menuIcon = document.getElementById('menu-icon');
+    const sidebar = document.getElementById('sidebar');
+    const contentArea = document.getElementById('content-area');
+    
+    menuIcon.addEventListener('click', function() {
+        sidebar.classList.toggle('visible');
+        contentArea.classList.toggle('shifted');
+    });
+    
+    // User dropdown
+    const userProfile = document.getElementById('user-profile');
+    const userDropdown = document.getElementById('user-dropdown');
+    
+    userProfile.addEventListener('click', function(e) {
+        e.stopPropagation();
+        userDropdown.classList.toggle('show');
+    });
+    
+    document.addEventListener('click', function() {
+        userDropdown.classList.remove('show');
+    });
+    
+    // Transaction modal
+    const addTransactionBtn = document.getElementById('add-transaction-btn');
+    const transactionModal = document.getElementById('transaction-modal');
+    const closeModal = document.querySelectorAll('.modal .close');
+    
+    addTransactionBtn.addEventListener('click', function() {
+        transactionModal.classList.add('show');
+    });
+    
+    closeModal.forEach(btn => {
+        btn.addEventListener('click', function() {
+            btn.closest('.modal').classList.remove('show');
+        });
+    });
+    
+    window.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) {
+            e.target.classList.remove('show');
+        }
+    });
+    
+    // Form submission
+    document.getElementById('transaction-form').addEventListener('submit', handleTransactionFormSubmit);
+    
+    // Claim action buttons
+    document.getElementById('confirm-claim-btn').addEventListener('click', () => {
+        currentAction = 'confirm';
+        showFinalConfirmation('confirm');
+    });
+
+    document.getElementById('reject-claim-btn').addEventListener('click', () => {
+        currentAction = 'reject';
+        showFinalConfirmation('reject');
+    });
+    
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('currentUser');
+        window.location.href = '/Main/index.html';
+    });
+    
+    // Send reminder buttons (delegated event)
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('reminder-btn')) {
+            const customerName = e.target.getAttribute('data-customer');
+            const amount = e.target.getAttribute('data-amount');
+            showToast(`Reminder sent to ${customerName} for ₹${amount}`, 'success');
+        }
+    });
+});
+</script>
+</body>
+</html>
+

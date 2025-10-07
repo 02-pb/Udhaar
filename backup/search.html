@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Search | Udhaar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=ITC Bauhaus&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ovo&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&family=Libre+Baskerville:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Updated Theme to Match Dashboard */
+    :root {
+        --blue: #2563EB;
+        --green: #16A34A;
+        --gold: #B86B45;
+        --dark: #1F2937;
+        --muted: #F3F4F6;
+        --card: #FFFFFF;
+        --low-stock: #f59e0b;
+        --out-of-stock: #ef4444;
+        --sufficient-stock: #10b981;
+        --sidebar-width: 250px;
+        --transition-speed: 0.3s;
+        --font-display: 'Playfair Display', serif;
+        --font-body: 'Inter', sans-serif;
+        --font-serif: 'Libre Baskerville', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: var(--font-body);
+        color: var(--dark);
+        background-color: #f9fafb;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+    
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    
+    /* Navigation Bar */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 28px;
+      background-color: var(--dark);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    .logo { display: flex; gap: 12px; align-items: center; }
+    .logo img { height: 44px; width: 44px; border-radius: 6px; object-fit: cover; }
+    .logo h1 { font-family: 'Josefin Sans', sans-serif; margin: 0; font-size: 20px; color: #fff; }
+    .bauhaus-text .la {
+      font-family: 'ITC Bauhaus','Seasons', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      font-weight: lighter;
+      color: #ff9900;
+      position: relative;
+    }
+    .bauhaus-text .ma {
+      font-family: 'Kaushan Script', cursive;
+      font-weight: lighter;
+      color: #a8690a;
+      position: relative;
+    }
+    
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-family: var(--font-body);
+        position: relative;
+    }
+    
+    .user-profile .profile-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        color: var(--dark);
+        font-weight: 600;
+        border: 2px solid var(--gold);
+    }
+    
+    .user-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        width: 180px;
+        padding: 10px 0;
+        margin-top: 10px;
+        display: none;
+        z-index: 101;
+    }
+    
+    .user-dropdown.show {
+        display: block;
+        animation: fadeIn 0.2s ease-in-out;
+    }
+    
+    .user-dropdown a {
+        display: block;
+        padding: 10px 20px;
+        color: var(--dark);
+        transition: background-color 0.2s;
+    }
+    
+    .user-dropdown a:hover {
+        background-color: var(--muted);
+    }
+    
+    .menu-icon {
+        font-size: 24px;
+        cursor: pointer;
+        margin-right: 20px;
+        color: white;
+    }
+    
+    /* Main Container */
+    .main-container {
+        display: flex;
+        width: 100%;
+        padding-top: 80px; /* Adjust for fixed nav */
+        position: relative;
+    }
+
+    /* Sidebar - Updated to match dashboard */
+    .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--card);
+        padding: 20px;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        position: fixed;
+        left: 0;
+        top: 80px;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-250px);
+        transition: transform var(--transition-speed) ease-in-out;
+        z-index: 99;
+        overflow-y: auto;
+    }
+
+    .sidebar.visible {
+        transform: translateX(0);
+    }
+    
+    .sidebar h2 {
+        font-family: 'Cinzel', serif;
+        letter-spacing: 1px;
+        font-size: 18px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .sidebar ul {
+        list-style-type: none;
+    }
+    
+    .sidebar li a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    
+    .sidebar li a i {
+        width: 20px;
+        text-align: center;
+    }
+    
+    .sidebar li a:hover {
+        background-color: var(--muted);
+        color: var(--gold);
+    }
+    
+    .sidebar li a.active {
+        background-color: var(--gold);
+        color: #fff;
+    }
+    
+    /* Content Area */
+    .content-area {
+        flex: 1;
+        margin-left: 0;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: margin-left var(--transition-speed) ease-in-out;
+    }
+    
+    .content-area.shifted {
+        margin-left: var(--sidebar-width);
+    }
+    
+    /* Search Header */
+    .search-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .search-header h2 {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    /* Search Bar */
+    .search-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        background: var(--card);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    
+    .search-input-container {
+        flex: 1;
+        position: relative;
+    }
+    
+    #search-input {
+        width: 100%;
+        padding: 14px 45px 14px 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+    }
+    
+    .search-filters {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    
+    .filter-btn {
+        background: var(--muted);
+        border: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-family: inherit;
+    }
+    
+    .filter-btn.active {
+        background: var(--gold);
+        color: white;
+    }
+    
+    #search-btn {
+        background: var(--gold);
+        color: white;
+        border: none;
+        padding: 14px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+    
+    #search-btn:hover {
+        background-color: #a55c38;
+    }
+    
+    /* Filter dropdown */
+    .filter-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        padding: 15px;
+        margin-top: 5px;
+        display: none;
+        z-index: 10;
+    }
+    
+    .filter-dropdown.show {
+        display: block;
+        animation: fadeIn 0.2s ease-in-out;
+    }
+    
+    .filter-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+    }
+    
+    .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    /* Results Section */
+    .results-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    
+    .result-card {
+        background-color: var(--card);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .result-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+    
+    .result-card h3 {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: var(--dark);
+    }
+    
+    .result-card p {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .result-card .udhaar-info {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--muted);
+    }
+    
+    .udhaar-status {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .status-pending {
+        background-color: #FFFBEB;
+        color: #92400E;
+    }
+    
+    .status-cleared {
+        background-color: #F0FDF4;
+        color: #065F46;
+    }
+    
+    .status-overdue {
+        background-color: #FEF2F2;
+        color: #991B1B;
+    }
+    
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    .view-btn, .txn-btn {
+        padding: 8px 15px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.2s;
+    }
+    
+    .view-btn {
+        background: var(--muted);
+        border: 1px solid #ddd;
+        color: var(--dark);
+    }
+    
+    .view-btn:hover {
+        background: #e5e7eb;
+    }
+    
+    .txn-btn {
+        background: var(--gold);
+        border: 1px solid var(--gold);
+        color: white;
+    }
+    
+    .txn-btn:hover {
+        background: #a55c38;
+        border-color: #a55c38;
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    
+    .empty-state i {
+        font-size: 3rem;
+        color: #d1d5db;
+        margin-bottom: 15px;
+    }
+    
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+    
+    /* Recent Searches */
+    .recent-searches {
+        background-color: var(--card);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        margin-top: 20px;
+    }
+    
+    .recent-searches h3 {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+    }
+    
+    .recent-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .recent-tag {
+        background: var(--muted);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .recent-tag:hover {
+        background: #e5e7eb;
+    }
+    
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 0.85rem;
+        color: #6B7280;
+        background: #fff;
+        border-top: 1px solid var(--muted);
+        margin-top: 30px;
+        border-radius: 8px;
+    }
+    
+    footer a {
+        color: var(--gold);
+        font-weight: 600;
+    }
+    
+    footer a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Toast notifications */
+    .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-out;
+    }
+    
+    .toast.show {
+        transform: translateX(0);
+    }
+    
+    .toast.success {
+        background-color: var(--sufficient-stock);
+    }
+    
+    .toast.error {
+        background-color: var(--out-of-stock);
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .search-bar {
+            flex-direction: column;
+        }
+        
+        .search-filters {
+            justify-content: space-between;
+        }
+        
+        .results-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .actions {
+            flex-direction: column;
+        }
+    }
+
+    @media (min-width: 981px) {
+        .sidebar.visible {
+            transform: translateX(0);
+        }
+        .content-area.shifted {
+            margin-left: var(--sidebar-width);
+        }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="nav">
+    <div class="logo">
+        <span class="menu-icon" id="menu-icon">☰</span>
+        <img src="/assets/logo2.png" alt="Udhaar Logo">
+        <h1><span class="bauhaus-text"><span class="la">Udhaa</span><span class="ma">R</span></span></h1>
+    </div>
+    <div class="user-profile" id="user-profile">
+        <div class="profile-icon">A</div>
+        <span>Admin</span>
+        <div class="user-dropdown" id="user-dropdown">
+            <a href="#profile" class="nav-link" onclick="showPage('profile-page')">Profile</a>
+                <a href="#about-us" class="nav-link active" onclick="showPage('about-us-page')">About Us</a>
+                <a href="#contact-us" class="nav-link" onclick="showPage('contact-page')">Contact & Support</a>
+        </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>Udhaar</h2>
+        <ul>
+            <li><a href="/dashboard.html" class="sidebar-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/udhaar.html"class="sidebar-item" ><i class="fas fa-credit-card"></i> Udhaar</a></li>
+                <li><a href="/inventory.html" class="sidebar-item"><i class="fas fa-boxes"></i> Inventory</a></li>
+                <li><a href="/report.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                <li><a href="/search.html" class="active"><i class="fas fa-search"></i> Search</a></li>
+                <li><a href="/setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area" id="content-area">
+        <div class="search-header">
+            <h2><i class="fas fa-search"></i> User Search</h2>
+            <button id="advanced-search-btn" class="filter-btn">
+                <i class="fas fa-sliders-h"></i> Advanced Search
+            </button>
+        </div>
+
+        <div class="search-bar">
+            <div class="search-input-container">
+                <input type="text" id="search-input" placeholder="Search by name, phone number, or address...">
+                <div class="filter-dropdown" id="filter-dropdown">
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-name" checked>
+                            <label for="filter-name">Name</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-phone" checked>
+                            <label for="filter-phone">Phone</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-address">
+                            <label for="filter-address">Address</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="filter-udhaar">
+                            <label for="filter-udhaar">Udhaar Amount</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="search-filters">
+                <button class="filter-btn active" id="all-filter">
+                    <i class="fas fa-users"></i> All
+                </button>
+                <button class="filter-btn" id="pending-filter">
+                    <i class="fas fa-clock"></i> Pending
+                </button>
+                <button class="filter-btn" id="cleared-filter">
+                    <i class="fas fa-check-circle"></i> Cleared
+                </button>
+                <button class="filter-btn" id="overdue-filter">
+                    <i class="fas fa-exclamation-circle"></i> Overdue
+                </button>
+            </div>
+            <button id="search-btn">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="results-container">
+            <!-- Results will be populated here -->
+        </div>
+
+        <!-- Recent Searches -->
+        <div class="recent-searches">
+            <h3>Recent Searches</h3>
+            <div class="recent-tags">
+                <div class="recent-tag">Rahul Sharma</div>
+                <div class="recent-tag">9876543210</div>
+                <div class="recent-tag">Mumbai</div>
+                <div class="recent-tag">Pending Udhaar</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Udhaar Book App | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message">Operation completed successfully</span>
+  </div>
+
+  <script>
+    // DOM Elements
+    const menuIcon = document.getElementById('menu-icon');
+    const sidebar = document.getElementById('sidebar');
+    const contentArea = document.getElementById('content-area');
+    const userProfile = document.getElementById('user-profile');
+    const userDropdown = document.getElementById('user-dropdown');
+    const searchBtn = document.getElementById('search-btn');
+    const searchInput = document.getElementById('search-input');
+    const resultsContainer = document.getElementById('results-container');
+    const filterBtns = document.querySelectorAll('.filter-btn:not(#search-btn)');
+    const advancedSearchBtn = document.getElementById('advanced-search-btn');
+    const filterDropdown = document.getElementById('filter-dropdown');
+    const toast = document.getElementById('toast');
+    
+    // Toggle sidebar
+    menuIcon.addEventListener('click', () => {
+        sidebar.classList.toggle('visible');
+        contentArea.classList.toggle('shifted');
+    });
+    
+    // Toggle user dropdown
+    userProfile.addEventListener('click', () => {
+        userDropdown.classList.toggle('show');
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!userProfile.contains(e.target)) {
+            userDropdown.classList.remove('show');
+        }
+        if (!advancedSearchBtn.contains(e.target) && !filterDropdown.contains(e.target)) {
+            filterDropdown.classList.remove('show');
+        }
+    });
+    
+    // Toggle filter dropdown
+    advancedSearchBtn.addEventListener('click', () => {
+        filterDropdown.classList.toggle('show');
+    });
+    
+    // Filter button active state
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (btn.id !== 'advanced-search-btn') {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                performSearch();
+            }
+        });
+    });
+    
+    // Sample user data
+    const sampleUsers = [
+        {
+            id: 1,
+            name: "Rahul Sharma",
+            phone: "9876543210",
+            address: "Mumbai, Maharashtra",
+            udhaarAmount: 2500,
+            status: "pending",
+            lastTransaction: "2023-10-15"
+        },
+        {
+            id: 2,
+            name: "Priya Patel",
+            phone: "8765432109",
+            address: "Ahmedabad, Gujarat",
+            udhaarAmount: 0,
+            status: "cleared",
+            lastTransaction: "2023-10-10"
+        },
+        {
+            id: 3,
+            name: "Amit Kumar",
+            phone: "7654321098",
+            address: "Delhi",
+            udhaarAmount: 5000,
+            status: "overdue",
+            lastTransaction: "2023-09-20"
+        },
+        {
+            id: 4,
+            name: "Sneha Desai",
+            phone: "6543210987",
+            address: "Pune, Maharashtra",
+            udhaarAmount: 1200,
+            status: "pending",
+            lastTransaction: "2023-10-18"
+        },
+        {
+            id: 5,
+            name: "Vikram Singh",
+            phone: "5432109876",
+            address: "Jaipur, Rajasthan",
+            udhaarAmount: 0,
+            status: "cleared",
+            lastTransaction: "2023-10-05"
+        },
+        {
+            id: 6,
+            name: "Neha Gupta",
+            phone: "4321098765",
+            address: "Lucknow, Uttar Pradesh",
+            udhaarAmount: 3500,
+            status: "overdue",
+            lastTransaction: "2023-09-15"
+        }
+    ];
+    
+    // Perform search function
+    function performSearch() {
+        const query = searchInput.value.toLowerCase();
+        const activeFilter = document.querySelector('.filter-btn.active').id;
+        
+        // Filter users based on query and active filter
+        const filteredUsers = sampleUsers.filter(user => {
+            const matchesQuery = 
+                user.name.toLowerCase().includes(query) ||
+                user.phone.includes(query) ||
+                user.address.toLowerCase().includes(query);
+            
+            let matchesFilter = true;
+            if (activeFilter === 'pending-filter') {
+                matchesFilter = user.status === 'pending';
+            } else if (activeFilter === 'cleared-filter') {
+                matchesFilter = user.status === 'cleared';
+            } else if (activeFilter === 'overdue-filter') {
+                matchesFilter = user.status === 'overdue';
+            }
+            
+            return matchesQuery && matchesFilter;
+        });
+        
+        displayResults(filteredUsers);
+    }
+    
+    // Display results function
+    function displayResults(users) {
+        resultsContainer.innerHTML = '';
+        
+        if (users.length === 0) {
+            resultsContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <p>No users found matching your search criteria</p>
+                    <button class="txn-btn" onclick="clearSearch()">
+                        <i class="fas fa-times"></i> Clear Search
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        users.forEach(user => {
+            const statusClass = `status-${user.status}`;
+            const statusText = user.status.charAt(0).toUpperCase() + user.status.slice(1);
+            
+            const resultCard = document.createElement('div');
+            resultCard.className = 'result-card';
+            resultCard.innerHTML = `
+                <h3>${user.name}</h3>
+                <p><i class="fas fa-phone"></i> ${user.phone}</p>
+                <p><i class="fas fa-map-marker-alt"></i> ${user.address}</p>
+                <div class="udhaar-info">
+                    <p><i class="fas fa-rupee-sign"></i> Udhaar Amount: ${user.udhaarAmount}</p>
+                    <p><i class="fas fa-circle ${statusClass}"></i> Status: 
+                        <span class="udhaar-status ${statusClass}">${statusText}</span>
+                    </p>
+                    <p><i class="fas fa-calendar-alt"></i> Last Transaction: ${user.lastTransaction}</p>
+                </div>
+                <div class="actions">
+                    <button class="view-btn" onclick="viewUser(${user.id})">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                    <button class="txn-btn" onclick="addTransaction(${user.id})">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
+                </div>
+            `;
+            
+            resultsContainer.appendChild(resultCard);
+        });
+    }
+    
+    // Clear search function
+    function clearSearch() {
+        searchInput.value = '';
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            if (btn.id === 'all-filter') {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        performSearch();
+    }
+    
+    // View user function
+    function viewUser(userId) {
+        showToast(`Viewing user profile #${userId}`);
+        // In a real app, this would redirect to the user's profile page
+    }
+    
+    // Add transaction function
+    function addTransaction(userId) {
+        showToast(`Adding transaction for user #${userId}`);
+        // In a real app, this would open a transaction modal
+    }
+    
+    // Show toast notification
+    function showToast(message, type = 'success') {
+        const toastMessage = document.getElementById('toast-message');
+        toastMessage.textContent = message;
+        toast.className = `toast ${type}`;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+    
+    // Event listeners
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') {
+            performSearch();
+        }
+    });
+    
+    // Initialize with all users displayed
+    window.addEventListener('DOMContentLoaded', () => {
+        displayResults(sampleUsers);
+    });
+  </script>
+</body>
+</html>

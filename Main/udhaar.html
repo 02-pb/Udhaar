@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udhaar Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=ITC Bauhaus&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ovo&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&family=Libre+Baskerville:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Updated Theme to Match Inventory */
+/* Updated Theme to Match Inventory - Enhanced */
+:root {
+    --blue: #2563EB;
+    --green: #16A34A;
+    --gold: #B86B45;
+    --gold-dark: #A55C38;
+    --gold-light: #D4A574;
+    --dark: #1F2937;
+    --dark-light: #374151;
+    --muted: #F3F4F6;
+    --muted-dark: #E5E7EB;
+    --card: #FFFFFF;
+    --low-stock: #f59e0b;
+    --out-of-stock: #ef4444;
+    --sufficient-stock: #10b981;
+    --sidebar-width: 250px;
+    --transition-speed: 0.3s;
+    --transition-bounce: cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 10px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 20px rgba(0,0,0,0.12);
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-serif: 'Libre Baskerville', serif;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--dark);
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+body::-webkit-scrollbar {
+    display: none;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: color 0.2s ease;
+}
+
+/* Navigation Bar */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    height: 80px;
+    backdrop-filter: blur(10px);
+}
+
+.logo { 
+    display: flex; 
+    gap: 5px; 
+    align-items: center; 
+}
+
+.logo img { 
+    height: 44px; 
+    width: 44px; 
+    border-radius: var(--border-radius); 
+    object-fit: cover;
+}
+
+.logo h1 { 
+    font-family: 'Josefin Sans', sans-serif; 
+    margin: 0; 
+    font-size: 20px; 
+    color: #fff; 
+    font-weight: 700;
+}
+
+.bauhaus-text .la {
+    font-family: 'ITC Bauhaus','Seasons', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    color: var(--gold-light);
+    position: relative;
+}
+
+.bauhaus-text .ma {
+    font-family: 'Kaushan Script', cursive;
+    font-weight: 400;
+    color: var(--gold);
+    position: relative;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: var(--font-body);
+    position: relative;
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.2s ease;
+}
+
+.user-profile:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.user-profile .profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: var(--shadow-sm);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    width: 200px;
+    padding: 8px 0;
+    margin-top: 8px;
+    display: none;
+    z-index: 101;
+    border: 1px solid var(--muted-dark);
+}
+
+.user-dropdown.show {
+    display: block;
+    animation: dropdownFadeIn 0.2s var(--transition-bounce);
+}
+
+.user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: var(--dark);
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-dropdown a:hover {
+    background-color: var(--muted);
+    color: var(--gold);
+    padding-left: 24px;
+}
+
+.user-dropdown a i {
+    width: 16px;
+    text-align: center;
+}
+
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 20px;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    z-index: 102;
+}
+
+.menu-icon:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Main Container */
+.main-container {
+    display: flex;
+    width: 100%;
+    padding-top: 80px;
+    position: relative;
+    min-height: calc(100vh - 80px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--card) 0%, #fcfcfc 100%);
+    padding: 20px 0;
+    box-shadow: var(--shadow-lg);
+    position: fixed;
+    left: 0;
+    top: 80px;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform var(--transition-speed) var(--transition-bounce);
+    z-index: 99;
+    overflow-y: auto;
+    border-right: 1px solid var(--muted-dark);
+}
+
+.sidebar.visible {
+    transform: translateX(0);
+}
+
+.sidebar h2 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+    padding: 0 20px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0 20px;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 6px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: all 0.3s var(--transition-bounce);
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+.sidebar li a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.sidebar li a:hover {
+    background-color: var(--muted);
+    color: var(--gold);
+    border-color: var(--muted-dark);
+    transform: translateX(4px);
+}
+
+.sidebar li a:hover i {
+    transform: scale(1.1);
+}
+
+.sidebar li a.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: #fff;
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    margin-left: 0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: margin-left var(--transition-speed) var(--transition-bounce);
+    width: 100%;
+    min-height: calc(100vh - 80px);
+}
+
+.content-area.shifted {
+    margin-left: 0;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard-header h1 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.add-udhaar-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s var(--transition-bounce);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    box-shadow: var(--shadow-md);
+    font-size: 16px;
+}
+
+.add-udhaar-btn:hover {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, #92482a 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: all 0.3s var(--transition-bounce);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--muted-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dark) 100%);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: #666;
+    font-weight: 600;
+}
+
+.card .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-family: 'Josefin Sans', sans-serif;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.card.given .value {
+    color: var(--out-of-stock);
+}
+
+.card.received .value {
+    color: var(--sufficient-stock);
+}
+
+.card .trend {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.trend.up {
+    color: var(--sufficient-stock);
+}
+
+.trend.down {
+    color: var(--out-of-stock);
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.action-card {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    padding: 24px 20px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s var(--transition-bounce);
+    box-shadow: var(--shadow-md);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dark) 100%);
+}
+
+.action-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gold);
+}
+
+.action-card i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.action-card:hover i {
+    transform: scale(1.1);
+}
+
+.action-card span {
+    font-weight: 600;
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.badge {
+    background: linear-gradient(135deg, var(--out-of-stock) 0%, #dc2626 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Tabbed Interface */
+.udhaar-sections {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--muted-dark);
+    transition: box-shadow 0.3s ease;
+}
+
+.udhaar-sections:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.section-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--muted);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tab-btn {
+    padding: 14px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--dark);
+    opacity: 0.7;
+    transition: all 0.3s var(--transition-bounce);
+    border-bottom: 3px solid transparent;
+    margin-right: 5px;
+    border-radius: 6px 6px 0 0;
+    font-size: 14px;
+    position: relative;
+}
+
+.tab-btn:hover {
+    opacity: 1;
+    background-color: var(--muted);
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    opacity: 1;
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background-color: rgba(184, 107, 69, 0.1);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header h2,
+.section-header h3 {
+    font-family: var(--font-display);
+    color: var(--gold);
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.filter-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-options input, 
+.filter-options select {
+    padding: 10px 14px;
+    border: 1px solid var(--muted-dark);
+    border-radius: var(--border-radius);
+    min-width: 160px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: var(--card);
+}
+
+.filter-options input:focus, 
+.filter-options select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 107, 69, 0.1);
+}
+
+.search-filter-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.search-filter-bar input, .search-filter-bar select {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--muted-dark);
+    border-radius: var(--border-radius);
+    min-width: 160px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: var(--card);
+}
+
+.search-filter-bar input:focus, .search-filter-bar select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 107, 69, 0.1);
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--muted-dark);
+}
+
+.customer-table, .udhaar-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    background: var(--card);
+}
+
+.customer-table th, .customer-table td, 
+.udhaar-table th, .udhaar-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--muted);
+    transition: background-color 0.2s ease;
+}
+
+.customer-table th, .udhaar-table th {
+    background: linear-gradient(135deg, var(--muted) 0%, #f8f9fa 100%);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--dark);
+    border-bottom: 2px solid var(--muted-dark);
+}
+
+.customer-table th:hover, .udhaar-table th:hover {
+    background: linear-gradient(135deg, var(--muted-dark) 0%, #e9ecef 100%);
+}
+
+.customer-table th i, .udhaar-table th i {
+    margin-left: 8px;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.customer-table tr, .udhaar-table tr {
+    transition: background-color 0.2s;
+}
+
+.customer-table tr:hover, .udhaar-table tr:hover {
+    background-color: var(--muted);
+}
+
+.balance.positive {
+    color: var(--out-of-stock);
+    font-weight: 700;
+}
+
+.balance.negative {
+    color: var(--sufficient-stock);
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+    transition: all 0.2s ease;
+    padding: 8px;
+    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions button:hover {
+    color: var(--gold);
+    background-color: var(--muted);
+    transform: scale(1.1);
+}
+
+/* Status badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.status-pending {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.status-confirmed {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+.status-rejected {
+    background: linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%);
+    color: #991b1b;
+    border: 1px solid #ef4444;
+}
+
+.status-unpaid {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.status-paid {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 24px;
+    gap: 8px;
+}
+
+.pagination button {
+    padding: 10px 16px;
+    border: 1px solid var(--muted-dark);
+    background: var(--card);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    min-width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: var(--muted);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination button.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white;
+    border-color: var(--gold);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    display: none;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal.show { 
+    display: flex;
+    animation: modalFadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--card) 0%, #fcfcfc 100%);
+    padding: 32px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--muted-dark);
+}
+
+.modal-content h3 {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.2s ease;
+    background: none;
+    border: none;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.modal-content .close:hover {
+    color: var(--dark);
+    background-color: var(--muted);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.modal-content input, .modal-content select, .modal-content textarea {
+    padding: 14px;
+    border: 1px solid var(--muted-dark);
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: var(--card);
+}
+
+.modal-content input:focus, .modal-content select:focus, .modal-content textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 107, 69, 0.1);
+}
+
+/* Form rows for inline fields */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.save-button {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s ease;
+    width: 100%;
+    font-size: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.save-button:hover {
+    background: linear-gradient(135deg, #111827 0%, var(--dark) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Toast notifications */
+.toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 16px 20px;
+    border-radius: var(--border-radius);
+    color: white;
+    box-shadow: var(--shadow-lg);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateX(100%);
+    transition: transform 0.3s var(--transition-bounce);
+    max-width: 400px;
+    border-left: 4px solid;
+    backdrop-filter: blur(10px);
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast.success {
+    background: linear-gradient(135deg, var(--sufficient-stock) 0%, #0da271 100%);
+    border-left-color: #0c8f63;
+}
+
+.toast.warning {
+    background: linear-gradient(135deg, var(--low-stock) 0%, #d97706 100%);
+    border-left-color: #b45309;
+}
+
+.toast.error {
+    background: linear-gradient(135deg, var(--out-of-stock) 0%, #dc2626 100%);
+    border-left-color: #b91c1c;
+}
+
+.toast.info {
+    background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
+    border-left-color: #1e40af;
+}
+
+/* Customer Detail Modal */
+.customer-details {
+    margin-top: 20px;
+}
+
+.transaction-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--muted-dark);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    background: var(--muted);
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px;
+    border-bottom: 1px solid var(--muted);
+    transition: background-color 0.2s ease;
+    border-radius: 6px;
+}
+
+.transaction-item:hover {
+    background-color: var(--card);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-amount.given {
+    color: var(--out-of-stock);
+    font-weight: 600;
+}
+
+.transaction-amount.received {
+    color: var(--sufficient-stock);
+    font-weight: 600;
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalFadeIn {
+    from { 
+        opacity: 0; 
+        transform: scale(0.9);
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .main-container { 
+        flex-direction: column; 
+    }
+    .sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        transform: translateX(0);
+        height: auto;
+        max-height: 300px;
+    }
+    .content-area {
+        margin-left: 0;
+        padding-top: 20px;
+    }
+    .summary-cards { 
+        grid-template-columns: 1fr; 
+    }
+    .menu-icon { 
+        display: none; 
+    }
+}
+
+@media (min-width: 981px) {
+    .sidebar.visible {
+        transform: translateX(0);
+    }
+    .content-area.shifted {
+        margin-left: var(--sidebar-width);
+    }
+}
+
+@media (max-width: 768px) {
+    .summary-cards { 
+        grid-template-columns: 1fr; 
+    }
+    .dashboard-header { 
+        flex-direction: column; 
+        gap: 16px; 
+        align-items: flex-start; 
+    }
+    .search-filter-bar { 
+        flex-direction: column; 
+    }
+    .nav { 
+        padding: 15px 20px; 
+    }
+    .content-area { 
+        padding: 20px; 
+    }
+    .section-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        margin-right: 0;
+        margin-bottom: 5px;
+        text-align: left;
+        border-radius: var(--border-radius);
+        border-bottom: 2px solid transparent;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-options {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .filter-options input, 
+    .filter-options select {
+        min-width: 100%;
+    }
+    
+    .actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .modal-content {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .user-profile span:not(.profile-icon) {
+        display: none;
+    }
+    
+    .card .value {
+        font-size: 1.8rem;
+    }
+    
+    .modal-content {
+        padding: 20px;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+    
+    .add-udhaar-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .tab-btn {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div class="logo">
+            <span class="menu-icon" id="menu-icon">☰</span>
+            <img src="/Main/assets/logo2.png" alt="Udhaar logo">
+            <h1 class="bauhaus-text"><span class="la">Udhaa</span><span class="ma">R</span></h1>
+        </div>
+        <div class="user-profile" id="user-profile">
+            <span class="profile-icon">👤</span>
+            <span id="user-name">Shopkeeper</span>
+            <div class="user-dropdown" id="user-dropdown">
+                <a href="/Main/support.html"><i class="fas fa-user"></i> Profile</a>
+                <a href="/Main/setting.html"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <h2 id="shop-name">UDHAAR</h2>
+            <ul>
+                <li><a href="/Main/dashboard.html" class="sidebar-item"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/Main/udhaar.html" class="active"><i class="fas fa-credit-card"></i> Udhaar</a></li>
+                <li><a href="/Main/inventory.html" class="sidebar-item"><i class="fas fa-boxes"></i> Inventory</a></li>
+                <li><a href="/Main/report.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                <li><a href="/Main/search.html" class="sidebar-item"><i class="fas fa-search"></i> Search</a></li>
+                <li><a href="/Main/setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area" id="content-area">
+            <div class="dashboard-header">
+                <h1>Udhaar Management</h1>
+                <button class="add-udhaar-btn" id="add-transaction-btn">
+                    <i class="fas fa-plus"></i> Add Transaction
+                </button>
+            </div>
+            
+            <div class="summary-cards">
+                <div class="card given">
+                    <h3>Total Udhaar Given</h3>
+                    <span class="value" id="total-given">₹ 0</span>
+                    <div class="trend up" id="given-trend">Loading...</div>
+                </div>
+                <div class="card received">
+                    <h3>Total Payment Received</h3>
+                    <span class="value" id="total-received">₹ 0</span>
+                    <div class="trend up" id="received-trend">Loading...</div>
+                </div>
+                <div class="card">
+                    <h3>Outstanding Balance</h3>
+                    <span class="value" id="outstanding-balance">₹ 0</span>
+                    <div class="trend down" id="balance-trend">Loading...</div>
+                </div>
+                <div class="card">
+                    <h3>Active Customers</h3>
+                    <span class="value" id="active-customers">0</span>
+                    <div class="trend up" id="customers-trend">Loading...</div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-card" id="quick-claim-btn">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>Create New Claim</span>
+                </div>
+                <div class="action-card" id="pending-claims-btn">
+                    <i class="fas fa-clock"></i>
+                    <span>Pending Claims</span>
+                    <span class="badge" id="pending-count">0</span>
+                </div>
+                <div class="action-card" id="active-udhaars-btn">
+                    <i class="fas fa-list-alt"></i>
+                    <span>Active Udhaars</span>
+                    <span class="badge" id="active-count">0</span>
+                </div>
+            </div>
+            
+            <!-- Tabbed Interface -->
+            <div class="udhaar-sections">
+                <div class="section-tabs">
+                    <button class="tab-btn active" data-tab="outstanding">Outstanding Balances</button>
+                    <button class="tab-btn" data-tab="claims">Pending Claims</button>
+                    <button class="tab-btn" data-tab="active">Active Udhaars</button>
+                    <button class="tab-btn" data-tab="history">Transaction History</button>
+                </div>
+                
+                <!-- Outstanding Balances Tab -->
+                <div class="tab-content active" id="outstanding-tab">
+                    <h2>Customers with Outstanding Balances</h2>
+                    
+                    <div class="search-filter-bar">
+                        <input type="text" id="customer-search" placeholder="Search by customer name..." />
+                        <select id="filter-balance">
+                            <option value="all">All Balances</option>
+                            <option value="positive">Udhaar Given Only</option>
+                            <option value="negative">Credit Balance Only</option>
+                        </select>
+                        <select id="sort-customers">
+                            <option value="name">Sort by Name</option>
+                            <option value="balance">Sort by Balance</option>
+                            <option value="date">Sort by Recent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="customer-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="name">Customer Name <i class="fas fa-sort"></i></th>
+                                    <th data-sort="balance">Total Balance <i class="fas fa-sort"></i></th>
+                                    <th data-sort="date">Last Transaction Date <i class="fas fa-sort"></i></th>
+                                    <th>Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-list-body">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 20px;">
+                                        <div class="loading" style="display: inline-block;"></div>
+                                        Loading customers...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <button id="prev-page"><i class="fas fa-chevron-left"></i></button>
+                        <button class="active">1</button>
+                        <button id="next-page"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Pending Claims Tab -->
+                <div class="tab-content" id="claims-tab">
+                    <div class="section-header">
+                        <h3>Pending Claims Awaiting Approval</h3>
+                        <div class="filter-options">
+                            <input type="text" id="claim-search" placeholder="Search by buyer or product...">
+                            <select id="claim-status-filter">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="udhaar-table">
+                            <thead>
+                                <tr>
+                                    <th>Buyer Name</th>
+                                    <th>Product / Item</th>
+                                    <th>Quantity</th>
+                                    <th>Claim Amount</th>
+                                    <th>Date Claimed</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-claims-body">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 20px;">
+                                        <div class="loading" style="display: inline-block;"></div>
+                                        Loading pending claims...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Active Udhaars Tab -->
+                <div class="tab-content" id="active-tab">
+                    <div class="section-header">
+                        <h3>Confirmed Udhaars</h3>
+                        <div class="filter-options">
+                            <input type="text" id="active-search" placeholder="Search by buyer or product...">
+                            <select id="payment-status-filter">
+                                <option value="all">All Status</option>
+                                <option value="unpaid">Unpaid</option>
+                                <option value="paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="udhaar-table">
+                            <thead>
+                                <tr>
+                                    <th>Buyer Name</th>
+                                    <th>Product / Item</th>
+                                    <th>Quantity</th>
+                                    <th>Amount Due</th>
+                                    <th>Date Confirmed</th>
+                                    <th>Payment Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="active-udhaars-body">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 20px;">
+                                        <div class="loading" style="display: inline-block;"></div>
+                                        Loading active udhaars...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Transaction History Tab -->
+                <div class="tab-content" id="history-tab">
+                    <div class="section-header">
+                        <h3>All Udhaar Transactions</h3>
+                        <div class="filter-options">
+                            <input type="text" id="history-search" placeholder="Search by buyer, seller, product or date...">
+                            <select id="history-status-filter">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="paid">Paid</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="udhaar-table">
+                            <thead>
+                                <tr>
+                                    <th>Buyer Name</th>
+                                    <th>Seller Name</th>
+                                    <th>Product / Item</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-history-body">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 20px;">
+                                        <div class="loading" style="display: inline-block;"></div>
+                                        Loading transaction history...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Transaction Modal -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Transaction</h3>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="select-customer">Select Customer</label>
+                    <select id="select-customer" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-type">Transaction Type</label>
+                    <select id="transaction-type" required>
+                        <option value="given">Udhaar Given</option>
+                        <option value="received">Payment Received</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-date">Date</label>
+                    <input type="date" id="transaction-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="save-button">
+                    <span id="submit-text">Save Transaction</span>
+                    <span id="submit-loading" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Create Claim Modal -->
+    <div id="claim-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Create New Udhaar Claim</h3>
+            <form id="claim-form">
+                <div class="form-group">
+                    <label for="buyer-search">Search Buyer</label>
+                    <input type="text" id="buyer-search" placeholder="Search buyer by name or email..." list="buyer-list">
+                    <datalist id="buyer-list">
+                        <!-- Dynamic buyer options -->
+                    </datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-select">Product / Item</label>
+                    <select id="product-select">
+                        <option value="">Select from inventory...</option>
+                        <!-- Dynamic product options -->
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="unit-price">Unit Price (₹)</label>
+                        <input type="number" id="unit-price" step="0.01" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="total-amount">Total Amount (₹)</label>
+                    <input type="number" id="total-amount" step="0.01" min="0" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="claim-notes">Notes (Optional)</label>
+                    <textarea id="claim-notes" rows="3" placeholder="Add remarks for this claim..."></textarea>
+                </div>
+                
+                <button type="submit" class="save-button">
+                    <i class="fas fa-paper-plane"></i> Submit Claim
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Customer Detail Modal -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="customer-modal-title">Customer Details</h3>
+            <div class="customer-details">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="detail-name" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Contact Information</label>
+                    <input type="text" id="detail-contact" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Current Balance</label>
+                    <input type="text" id="detail-balance" readonly>
+                </div>
+                
+                <h4>Transaction History</h4>
+                <div class="transaction-list" id="transaction-list">
+                    <div style="text-align: center; padding: 20px;">
+                        <div class="loading" style="display: inline-block;"></div>
+                        Loading transactions...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    const API_BASE = "http://localhost:4000/api";
+
+    // Authentication check
+    let authToken = localStorage.getItem('authToken');
+    let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (!authToken || !currentUser) {
+        showToast('Please login to access udhaar management', 'error');
+        setTimeout(() => window.location.href = '/Main/index.html', 2000);
+    }
+
+    // Normalize user data
+    if (currentUser && !currentUser._id && currentUser.id) {
+        currentUser._id = currentUser.id;
+    }
+
+    async function apiCall(endpoint, options = {}) {
+        try {
+            const response = await fetch(`${API_BASE}${endpoint}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`,
+                    ...options.headers,
+                },
+                ...options,
+            });
+
+            if (response.status === 401) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('currentUser');
+                showToast('Session expired. Please login again.', 'error');
+                setTimeout(() => window.location.href = '/Main/index.html', 2000);
+                throw new Error('Authentication failed');
+            }
+
+            const data = await response.json();
+            
+            if (!response.ok) {
+                throw new Error(data.message || `HTTP error! status: ${response.status}`);
+            }
+
+            return data;
+        } catch (error) {
+            console.error(`API Call failed for ${endpoint}:`, error);
+            throw error;
+        }
+    }
+
+    // Current state
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let sortField = 'name';
+    let sortDirection = 'asc';
+    let customersData = [];
+    let pendingClaimsData = [];
+    let activeUdhaarsData = [];
+    let transactionHistoryData = [];
+    let inventoryData = [];
+    let allUsersData = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize the page
+        updateUserInfo();
+        document.getElementById('transaction-date').valueAsDate = new Date();
+        
+        // Load initial data
+        loadSummaryData();
+        loadCustomersData();
+        loadPendingClaims();
+        loadActiveUdhaars();
+        loadTransactionHistory();
+        loadInventoryData();
+        loadAllUsers();
+        
+        const addTransactionBtn = document.getElementById('add-transaction-btn');
+        const transactionModal = document.getElementById('transaction-modal');
+        const claimModal = document.getElementById('claim-modal');
+        const customerModal = document.getElementById('customer-modal');
+        const closeButtons = document.querySelectorAll('.modal-content .close');
+        
+        // Sidebar toggle functionality
+        const menuIcon = document.getElementById('menu-icon');
+        const sidebar = document.getElementById('sidebar');
+        const contentArea = document.getElementById('content-area');
+        const userProfile = document.getElementById('user-profile');
+        const userDropdown = document.getElementById('user-dropdown');
+     
+        menuIcon.addEventListener('click', function(event) {
+            event.preventDefault();
+            sidebar.classList.toggle('visible');
+            contentArea.classList.toggle('shifted');
+        });
+
+        // User dropdown toggle
+        userProfile.addEventListener('click', function(event) {
+            event.stopPropagation();
+            userDropdown.classList.toggle('show');
+        });
+
+        // Close dropdown when clicking elsewhere
+        document.addEventListener('click', function(event) {
+            if (!userProfile.contains(event.target)) {
+                userDropdown.classList.remove('show');
+            }
+        });
+        
+        // Modal functionality
+        addTransactionBtn.addEventListener('click', function() {
+            transactionModal.classList.add('show');
+            loadCustomerOptions();
+        });
+        
+        closeButtons.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                transactionModal.classList.remove('show');
+                claimModal.classList.remove('show');
+                customerModal.classList.remove('show');
+            });
+        });
+        
+        window.addEventListener('click', function(event) {
+            if (event.target === transactionModal) {
+                transactionModal.classList.remove('show');
+            }
+            if (event.target === claimModal) {
+                claimModal.classList.remove('show');
+            }
+            if (event.target === customerModal) {
+                customerModal.classList.remove('show');
+            }
+        });
+
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab-btn').forEach(function(t) {
+                    t.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(function(c) {
+                    c.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.add('active');
+                
+                // Load data for the selected tab if needed
+                loadTabData(btn.getAttribute('data-tab'));
+            });
+        });
+
+        // Quick action buttons
+        document.getElementById('quick-claim-btn').addEventListener('click', function() {
+            claimModal.classList.add('show');
+            loadBuyerOptions();
+            loadProductOptions();
+        });
+
+        document.getElementById('pending-claims-btn').addEventListener('click', function() {
+            document.querySelector('[data-tab="claims"]').click();
+        });
+
+        document.getElementById('active-udhaars-btn').addEventListener('click', function() {
+            document.querySelector('[data-tab="active"]').click();
+        });
+
+        // Auto-calculate total amount
+        document.getElementById('quantity').addEventListener('input', calculateTotal);
+        document.getElementById('unit-price').addEventListener('input', calculateTotal);
+
+        // Handle transaction form submission
+        document.getElementById('transaction-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitText = document.getElementById('submit-text');
+            const submitLoading = document.getElementById('submit-loading');
+            submitText.style.display = 'none';
+            submitLoading.style.display = 'inline-block';
+
+            try {
+                const toUser = document.getElementById('select-customer').value;
+                const amount = parseFloat(document.getElementById('amount').value);
+                const notes = document.getElementById('notes').value;
+                const transactionType = document.getElementById('transaction-type').value;
+
+                if (!toUser || !amount) throw new Error('Please select a customer and enter an amount');
+                if (amount <= 0) throw new Error('Amount must be greater than 0');
+
+                // Build transaction object
+                let transactionData = {
+                    amount: amount,
+                    notes: notes || '',
+                    status: 'pending'
+                };
+
+                if (transactionType === 'given') {
+                    // Udhaar Given: current user gives credit to customer
+                    transactionData.toUser = toUser;
+                } else {
+                    // Payment Received: customer pays to current user
+                    transactionData.fromUser = toUser;
+                    transactionData.toUser = currentUser._id;
+                    transactionData.status = 'paid';
+                }
+
+                const result = await apiCall('/transactions', {
+                    method: 'POST',
+                    body: JSON.stringify(transactionData)
+                });
+
+                showToast('Transaction added successfully!', 'success');
+                document.getElementById('transaction-form').reset();
+                document.getElementById('transaction-date').valueAsDate = new Date();
+                transactionModal.classList.remove('show');
+
+                // Reload all data
+                loadSummaryData();
+                loadCustomersData();
+                loadPendingClaims();
+                loadActiveUdhaars();
+                loadTransactionHistory();
+            } catch (error) {
+                console.error('Error adding transaction:', error);
+                showToast(error.message || 'Failed to add transaction', 'error');
+            } finally {
+                submitText.style.display = 'inline-block';
+                submitLoading.style.display = 'none';
+            }
+        });
+
+        // Handle claim form submission
+        document.getElementById('claim-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.querySelector('#claim-form .save-button');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Claim...';
+            submitBtn.disabled = true;
+
+            try {
+                const buyerName = document.getElementById('buyer-search').value;
+                const product = document.getElementById('product-select').value;
+                const quantity = parseInt(document.getElementById('quantity').value);
+                const totalAmount = parseFloat(document.getElementById('total-amount').value);
+                const notes = document.getElementById('claim-notes').value;
+
+                if (!buyerName || !product || !quantity || !totalAmount) {
+                    throw new Error('Please fill all required fields');
+                }
+
+                const buyerUser = allUsersData.find(function(user) { 
+                    return user.shopName === buyerName || user.ownerName === buyerName;
+                });
+
+                if (!buyerUser) {
+                    throw new Error('Buyer not found. Please select from the list.');
+                }
+
+                const selectedProduct = inventoryData.find(function(item) {
+                    return item.itemName === product;
+                });
+                if (!selectedProduct) throw new Error('Selected product not found in inventory');
+
+                if (selectedProduct.stockQty < quantity) {
+                    throw new Error(`Insufficient stock. Only ${selectedProduct.stockQty} items available.`);
+                }
+
+                const claimData = {
+                    toUser: buyerUser._id,
+                    amount: totalAmount,
+                    items: [{
+                        itemId: selectedProduct._id,
+                        itemName: selectedProduct.itemName,
+                        qty: quantity
+                    }],
+                    notes: notes,
+                    status: 'pending'
+                };
+
+                const result = await apiCall('/transactions/claim', {
+                    method: 'POST',
+                    body: JSON.stringify(claimData)
+                });
+
+                showToast(`Udhaar claim created successfully! Awaiting buyer confirmation.`, 'success');
+                document.getElementById('claim-form').reset();
+                claimModal.classList.remove('show');
+                
+                loadPendingClaims();
+                loadSummaryData();
+                loadInventoryData();
+            } catch (error) {
+                console.error('Error creating claim:', error);
+                showToast(error.message || 'Failed to create claim', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Handle customer actions
+        document.getElementById('customer-list-body').addEventListener('click', function(e) {
+            const button = e.target.closest('button');
+            if (!button) return;
+            
+            const action = button.getAttribute('data-action');
+            const id = button.getAttribute('data-id');
+            const customer = customersData.find(function(c) {
+                return c._id == id;
+            });
+            
+            if (action === 'view') {
+                showCustomerDetails(customer);
+            } else if (action === 'remind') {
+                sendReminder(customer);
+            } else if (action === 'add') {
+                document.getElementById('select-customer').value = customer._id;
+                transactionModal.classList.add('show');
+            }
+        });
+
+        // Handle claim actions
+        document.getElementById('pending-claims-body').addEventListener('click', async function(e) {
+            const button = e.target.closest('button');
+            if (!button) return;
+            
+            const action = button.getAttribute('data-action');
+            const id = button.getAttribute('data-id');
+            const claim = pendingClaimsData.find(function(c) {
+                return c._id === id;
+            });
+            
+            if (action === 'cancel') {
+                if (confirm('Are you sure you want to cancel this claim?')) {
+                    try {
+                        await apiCall(`/transactions/${id}/reject`, {
+                            method: 'PUT'
+                        });
+                        showToast('Claim cancelled successfully', 'success');
+                        loadPendingClaims();
+                        loadSummaryData();
+                    } catch (error) {
+                        showToast('Error cancelling claim', 'error');
+                    }
+                }
+            } else if (action === 'view-details') {
+                showClaimDetails(claim);
+            }
+        });
+
+        // Handle active udhaar actions
+        document.getElementById('active-udhaars-body').addEventListener('click', async function(e) {
+            const button = e.target.closest('button');
+            if (!button) return;
+            
+            const action = button.getAttribute('data-action');
+            const id = button.getAttribute('data-id');
+            const udhaar = activeUdhaarsData.find(function(u) {
+                return u._id === id;
+            });
+            
+            if (action === 'mark-paid') {
+                if (confirm(`Mark this udhaar of ₹${udhaar.amountDue} as paid?`)) {
+                    try {
+                        await apiCall(`/transactions/${id}/markPaid`, {
+                            method: 'PUT'
+                        });
+                        showToast('Udhaar marked as paid successfully', 'success');
+                        loadActiveUdhaars();
+                        loadSummaryData();
+                        loadTransactionHistory();
+                    } catch (error) {
+                        showToast('Error updating udhaar', 'error');
+                    }
+                }
+            } else if (action === 'view-details') {
+                showUdhaarDetails(udhaar);
+            } else if (action === 'remind-buyer') {
+                sendPaymentReminder(udhaar);
+            }
+        });
+
+        // Handle transaction history actions
+        document.getElementById('transaction-history-body').addEventListener('click', async function(e) {
+            const button = e.target.closest('button');
+            if (!button) return;
+            
+            const action = button.getAttribute('data-action');
+            const id = button.getAttribute('data-id');
+            
+            if (action === 'view-details') {
+                try {
+                    const transaction = await apiCall(`/transactions/${id}`);
+                    showTransactionDetails(transaction);
+                } catch (error) {
+                    showToast('Error loading transaction details', 'error');
+                }
+            }
+        });
+        
+        // Search and filter functionality
+        document.getElementById('customer-search').addEventListener('input', function(e) {
+            renderCustomerTable();
+        });
+        
+        document.getElementById('filter-balance').addEventListener('change', function() {
+            renderCustomerTable();
+        });
+        
+        document.getElementById('sort-customers').addEventListener('change', function(e) {
+            sortField = e.target.value;
+            renderCustomerTable();
+        });
+        
+        // Table sorting
+        document.querySelectorAll('.customer-table th[data-sort]').forEach(function(header) {
+            header.addEventListener('click', function() {
+                const field = header.getAttribute('data-sort');
+                
+                if (sortField === field) {
+                    sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    sortField = field;
+                    sortDirection = 'asc';
+                }
+                
+                document.querySelectorAll('.customer-table th i').forEach(function(icon) {
+                    icon.className = 'fas fa-sort';
+                });
+                
+                const icon = header.querySelector('i');
+                icon.className = `fas fa-sort-${sortDirection === 'asc' ? 'up' : 'down'}`;
+                
+                renderCustomerTable();
+            });
+        });
+        
+        // Pagination
+        document.getElementById('next-page').addEventListener('click', function() {
+            if (currentPage < Math.ceil(getFilteredCustomers().length / itemsPerPage)) {
+                currentPage++;
+                renderCustomerTable();
+            }
+        });
+        
+        document.getElementById('prev-page').addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderCustomerTable();
+            }
+        });
+        
+        // Logout functionality
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('currentUser');
+                showToast('Logged out successfully', 'success');
+                setTimeout(function() {
+                    window.location.href = '/Main/index.html';
+                }, 1500);
+            });
+        }
+    });
+
+    function updateUserInfo() {
+        if (currentUser && currentUser.ownerName) {
+            document.getElementById('user-name').textContent = currentUser.ownerName;
+            document.getElementById('shop-name').textContent = currentUser.shopName || 'UDHAAR';
+        }
+    }
+
+    async function loadAllUsers() {
+        try {
+            const response = await apiCall('/users/search?q=');
+            allUsersData = response;
+        } catch (error) {
+            console.error('Error loading users:', error);
+            allUsersData = [];
+        }
+    }
+    
+    async function loadSummaryData() {
+        try {
+            const response = await apiCall('/dashboard');
+            
+            document.getElementById('total-given').textContent = `₹ ${(response.totalGivenToday || 0).toLocaleString('en-IN')}`;
+            document.getElementById('total-received').textContent = `₹ ${(response.totalReceivedToday || 0).toLocaleString('en-IN')}`;
+            
+            const netBalance = (response.totalGivenToday || 0) - (response.totalReceivedToday || 0);
+            document.getElementById('outstanding-balance').textContent = `₹ ${Math.abs(netBalance).toLocaleString('en-IN')}`;
+            
+            document.getElementById('active-customers').textContent = response.activeCustomers || 0;
+            
+            document.querySelectorAll(".card .trend").forEach(function(el) {
+                el.style.display = "none";
+            });
+            
+        } catch (error) {
+            console.error('Error loading summary data:', error);
+            document.getElementById('total-given').textContent = '₹ 15,250';
+            document.getElementById('total-received').textContent = '₹ 8,100';
+            document.getElementById('outstanding-balance').textContent = '₹ 7,150';
+            document.getElementById('active-customers').textContent = '23';
+        }
+    }
+    
+    async function loadCustomersData() {
+    try {
+        // Show loading state
+        const tableBody = document.getElementById('customer-list-body');
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 20px;">
+                    <div class="loading" style="display: inline-block;"></div>
+                    Loading customers...
+                </td>
+            </tr>
+        `;
+
+        // Load all users to get customer data
+        const usersResponse = await apiCall('/users/search?q=');
+        
+        // Load transactions to calculate balances
+        const transactionsResponse = await apiCall('/transactions?limit=500');
+        
+        // Process customers data
+        customersData = usersResponse
+            .filter(user => user._id !== currentUser._id) // Exclude current user
+            .map(user => {
+                // Calculate balance for this customer
+                let balance = 0;
+                const customerTransactions = transactionsResponse.filter(tx => {
+                    return (tx.fromUser && tx.fromUser._id === user._id && tx.toUser && tx.toUser._id === currentUser._id) ||
+                           (tx.toUser && tx.toUser._id === user._id && tx.fromUser && tx.fromUser._id === currentUser._id);
+                });
+
+                customerTransactions.forEach(tx => {
+                    if (tx.fromUser && tx.fromUser._id === currentUser._id && tx.toUser && tx.toUser._id === user._id) {
+                        // Current user gave udhaar to customer
+                        if (tx.status !== 'paid') balance += tx.amount;
+                    } else if (tx.toUser && tx.toUser._id === currentUser._id && tx.fromUser && tx.fromUser._id === user._id) {
+                        // Customer paid to current user
+                        if (tx.status !== 'paid') balance -= tx.amount;
+                    }
+                });
+
+                // Get latest transaction date
+                const latestTransaction = customerTransactions.length > 0 
+                    ? customerTransactions.reduce((latest, tx) => {
+                          return new Date(tx.createdAt) > new Date(latest.createdAt) ? tx : latest;
+                      })
+                    : null;
+
+                return {
+                    _id: user._id,
+                    name: user.shopName || user.ownerName || 'Unknown Customer',
+                    phone: user.phone || 'No phone',
+                    email: user.email,
+                    balance: balance,
+                    lastTransaction: latestTransaction ? latestTransaction.createdAt : null,
+                    transactionCount: customerTransactions.length
+                };
+            })
+            .filter(customer => Math.abs(customer.balance) > 0.01 || customer.transactionCount > 0); // Only show customers with activity or balance
+
+        renderCustomerTable();
+        
+    } catch (error) {
+        console.error('Error loading customers data:', error);
+        const tableBody = document.getElementById('customer-list-body');
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 20px; color: #dc2626;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Failed to load customers. Please try again.
+                    <br><small>${error.message || 'Network error'}</small>
+                </td>
+            </tr>
+        `;
+    }
+}
+
+    async function loadInventoryData() {
+        try {
+            const response = await apiCall('/inventory');
+            inventoryData = response;
+        } catch (error) {
+            console.error('Error loading inventory data:', error);
+            inventoryData = [];
+        }
+    }
+    
+    async function loadPendingClaims() {
+        try {
+            const response = await apiCall('/transactions/claim');
+            pendingClaimsData = response.map(function(transaction) {
+                return {
+                    _id: transaction._id,
+                    buyerName: transaction.toUser?.shopName || transaction.toUser?.ownerName || 'Unknown Buyer',
+                    product: transaction.items && transaction.items.length > 0 
+                        ? transaction.items[0].itemName 
+                        : 'General Items',
+                    quantity: transaction.items && transaction.items.length > 0 
+                        ? transaction.items[0].qty 
+                        : 1,
+                    amount: transaction.amount,
+                    dateClaimed: transaction.createdAt,
+                    status: transaction.status,
+                    notes: transaction.notes,
+                    items: transaction.items
+                };
+            });
+            
+            renderPendingClaims();
+            document.getElementById('pending-count').textContent = pendingClaimsData.length;
+            
+        } catch (error) {
+            console.error('Error loading pending claims:', error);
+            pendingClaimsData = [];
+            renderPendingClaims();
+        }
+    }
+    
+    async function loadActiveUdhaars() {
+        try {
+            const response = await apiCall('/transactions/my-credits');
+            activeUdhaarsData = response
+                .filter(function(tx) {
+                    return tx.status === 'confirmed' || tx.status === 'pending';
+                })
+                .map(function(transaction) {
+                    return {
+                        _id: transaction._id,
+                        buyerName: transaction.toUser?.shopName || transaction.toUser?.ownerName || 'Unknown Buyer',
+                        product: transaction.items && transaction.items.length > 0 
+                            ? transaction.items[0].itemName 
+                            : 'General Items',
+                        quantity: transaction.items && transaction.items.length > 0 
+                            ? transaction.items[0].qty 
+                            : 1,
+                        amountDue: transaction.amount,
+                        dateConfirmed: transaction.confirmedAt || transaction.createdAt,
+                        paymentStatus: transaction.status === 'paid' ? 'paid' : 'pending',
+                        notes: transaction.notes,
+                        items: transaction.items,
+                        dueDate: calculateDueDate(transaction.createdAt)
+                    };
+                });
+            
+            renderActiveUdhaars();
+            document.getElementById('active-count').textContent = activeUdhaarsData.length;
+            
+        } catch (error) {
+            console.error('Error loading active udhaars:', error);
+            activeUdhaarsData = [];
+            renderActiveUdhaars();
+        }
+    }
+    
+    async function loadTransactionHistory() {
+        try {
+            const response = await apiCall('/transactions?limit=50');
+            transactionHistoryData = response.map(function(transaction) {
+                return {
+                    _id: transaction._id,
+                    buyerName: transaction.toUser?.shopName || transaction.toUser?.ownerName || 'Unknown Buyer',
+                    sellerName: transaction.fromUser?.shopName || transaction.fromUser?.ownerName || 'Your Shop',
+                    product: transaction.items && transaction.items.length > 0 
+                        ? transaction.items[0].itemName 
+                        : 'General Items',
+                    quantity: transaction.items && transaction.items.length > 0 
+                        ? transaction.items[0].qty 
+                        : 1,
+                    amount: transaction.amount,
+                    status: transaction.status,
+                    date: transaction.createdAt,
+                    paidAt: transaction.paidAt,
+                    notes: transaction.notes
+                };
+            });
+            
+            renderTransactionHistory();
+            
+        } catch (error) {
+            console.error('Error loading transaction history:', error);
+            transactionHistoryData = [];
+            renderTransactionHistory();
+        }
+    }
+    
+    function loadTabData(tabName) {
+        switch(tabName) {
+            case 'claims':
+                loadPendingClaims();
+                break;
+            case 'active':
+                loadActiveUdhaars();
+                break;
+            case 'history':
+                loadTransactionHistory();
+                break;
+        }
+    }
+    
+    async function loadCustomerOptions() {
+        const select = document.getElementById('select-customer');
+        while (select.options.length > 1) {
+            select.remove(1);
+        }
+        
+        customersData.forEach(function(customer) {
+            const option = document.createElement('option');
+            option.value = customer._id;
+            option.textContent = customer.name;
+            select.appendChild(option);
+        });
+    }
+    
+    function loadBuyerOptions() {
+        const datalist = document.getElementById('buyer-list');
+        datalist.innerHTML = '';
+        
+        allUsersData.forEach(function(user) {
+            const option = document.createElement('option');
+            option.value = user.shopName || user.ownerName;
+            datalist.appendChild(option);
+        });
+    }
+    
+    function loadProductOptions() {
+        const select = document.getElementById('product-select');
+        while (select.options.length > 1) {
+            select.remove(1);
+        }
+        
+        inventoryData.forEach(function(product) {
+            const option = document.createElement('option');
+            option.value = product.itemName;
+            option.textContent = `${product.itemName} (₹${product.price}) - Stock: ${product.stockQty}`;
+            option.setAttribute('data-price', product.price);
+            select.appendChild(option);
+        });
+        
+        select.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            if (selectedOption && selectedOption.value) {
+                const price = selectedOption.getAttribute('data-price');
+                if (price) {
+                    document.getElementById('unit-price').value = price;
+                    calculateTotal();
+                }
+            }
+        });
+    }
+    
+    function calculateTotal() {
+        const quantity = parseInt(document.getElementById('quantity').value) || 0;
+        const unitPrice = parseFloat(document.getElementById('unit-price').value) || 0;
+        document.getElementById('total-amount').value = (quantity * unitPrice).toFixed(2);
+    }
+
+    function calculateDueDate(createdAt) {
+        const dueDate = new Date(createdAt);
+        dueDate.setDate(dueDate.getDate() + 30);
+        return dueDate;
+    }
+    function getFilteredCustomers() {
+    const searchTerm = document.getElementById('customer-search').value.toLowerCase();
+    const balanceFilter = document.getElementById('filter-balance').value;
+    
+    return customersData.filter(function(customer) {
+        // Search filter
+        if (searchTerm && !customer.name.toLowerCase().includes(searchTerm) && 
+            !(customer.email && customer.email.toLowerCase().includes(searchTerm)) &&
+            !(customer.phone && customer.phone.includes(searchTerm))) {
+            return false;
+        }
+        
+        // Balance filter
+        if (balanceFilter === 'positive' && customer.balance <= 0) {
+            return false;
+        }
+        if (balanceFilter === 'negative' && customer.balance >= 0) {
+            return false;
+        }
+        
+        return true;
+    });
+}
+    function sortCustomers(customers) {
+    return customers.sort(function(a, b) {
+        let valueA, valueB;
+        
+        switch(sortField) {
+            case 'name':
+                valueA = a.name.toLowerCase();
+                valueB = b.name.toLowerCase();
+                break;
+            case 'balance':
+                valueA = Math.abs(a.balance);
+                valueB = Math.abs(b.balance);
+                break;
+            case 'date':
+                valueA = a.lastTransaction ? new Date(a.lastTransaction) : new Date(0);
+                valueB = b.lastTransaction ? new Date(b.lastTransaction) : new Date(0);
+                break;
+            default:
+                valueA = a.name.toLowerCase();
+                valueB = b.name.toLowerCase();
+        }
+        
+        if (sortDirection === 'asc') {
+            return valueA > valueB ? 1 : -1;
+        } else {
+            return valueA < valueB ? 1 : -1;
+        }
+    });
+}
+    
+    function renderCustomerTable() {
+    const filteredCustomers = getFilteredCustomers();
+    const sortedCustomers = sortCustomers(filteredCustomers);
+    
+    const totalPages = Math.ceil(sortedCustomers.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginatedCustomers = sortedCustomers.slice(startIndex, startIndex + itemsPerPage);
+    
+    const tableBody = document.getElementById('customer-list-body');
+    
+    if (paginatedCustomers.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 20px;">
+                    <i class="fas fa-users" style="font-size: 2rem; color: #ccc; margin-bottom: 10px; display: block;"></i>
+                    ${customersData.length === 0 ? 'No customers found. Start by adding transactions with other users.' : 'No customers match your search criteria.'}
+                </td>
+            </tr>
+        `;
+    } else {
+        tableBody.innerHTML = '';
+        
+        paginatedCustomers.forEach(function(customer) {
+            const lastTransaction = customer.lastTransaction 
+                ? new Date(customer.lastTransaction).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                })
+                : 'No transactions';
+            
+            // Determine balance display
+            const balanceClass = customer.balance > 0 ? 'positive' : 'negative';
+            const balanceText = customer.balance > 0 ? '(Owes You)' : '(You Owe)';
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <div style="font-weight: 600;">${customer.name}</div>
+                    ${customer.email ? `<small style="color: #666;">${customer.email}</small>` : ''}
+                </td>
+                <td class="balance ${balanceClass}">
+                    <div>₹ ${Math.abs(customer.balance).toLocaleString('en-IN')}</div>
+                    <small style="font-weight: normal;">${balanceText}</small>
+                </td>
+                <td>
+                    ${lastTransaction}
+                    ${customer.transactionCount > 0 ? `<br><small>${customer.transactionCount} transaction${customer.transactionCount !== 1 ? 's' : ''}</small>` : ''}
+                </td>
+                <td>${customer.phone}</td>
+                <td class="actions">
+                    <button title="View Details" data-action="view" data-id="${customer._id}"><i class="fas fa-eye"></i></button>
+                    ${customer.balance > 0 ? 
+                        `<button title="Send Reminder" data-action="remind" data-id="${customer._id}"><i class="fas fa-bell"></i></button>` : 
+                        ''}
+                    <button title="Add Transaction" data-action="add" data-id="${customer._id}"><i class="fas fa-plus-circle"></i></button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+    
+    updatePagination(totalPages);
+}
+    
+    function renderPendingClaims() {
+        const tableBody = document.getElementById('pending-claims-body');
+        
+        if (pendingClaimsData.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 20px;">
+                        No pending claims found. All udhaars are confirmed or paid.
+                    </td>
+                </tr>
+            `;
+        } else {
+            tableBody.innerHTML = '';
+            
+            pendingClaimsData.forEach(function(claim) {
+                const dateClaimed = new Date(claim.dateClaimed).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${claim.buyerName}</td>
+                    <td>${claim.product}</td>
+                    <td>${claim.quantity}</td>
+                    <td>₹ ${claim.amount.toLocaleString('en-IN')}</td>
+                    <td>${dateClaimed}</td>
+                    <td><span class="status-badge status-${claim.status}">${claim.status.toUpperCase()}</span></td>
+                    <td class="actions">
+                        <button title="View Details" data-action="view-details" data-id="${claim._id}"><i class="fas fa-eye"></i></button>
+                        <button title="Cancel Claim" data-action="cancel" data-id="${claim._id}"><i class="fas fa-times"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+    }
+    
+    function renderActiveUdhaars() {
+        const tableBody = document.getElementById('active-udhaars-body');
+        
+        if (activeUdhaarsData.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 20px;">
+                        No active udhaars found. All udhaars are paid or no confirmed claims.
+                    </td>
+                </tr>
+            `;
+        } else {
+            tableBody.innerHTML = '';
+            
+            activeUdhaarsData.forEach(function(udhaar) {
+                const dateConfirmed = new Date(udhaar.dateConfirmed).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+                
+                const dueDate = udhaar.dueDate ? new Date(udhaar.dueDate).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                }) : 'N/A';
+                
+                const isOverdue = udhaar.dueDate && new Date(udhaar.dueDate) < new Date();
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${udhaar.buyerName}</td>
+                    <td>${udhaar.product}</td>
+                    <td>${udhaar.quantity}</td>
+                    <td>₹ ${udhaar.amountDue.toLocaleString('en-IN')}</td>
+                    <td>${dateConfirmed}</td>
+                    <td>
+                        <span class="status-badge status-${udhaar.paymentStatus}">
+                            ${udhaar.paymentStatus.toUpperCase()}
+                            ${isOverdue ? ' - OVERDUE' : ''}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button title="View Details" data-action="view-details" data-id="${udhaar._id}"><i class="fas fa-eye"></i></button>
+                        ${udhaar.paymentStatus === 'unpaid' ? 
+                            `<button title="Mark as Paid" data-action="mark-paid" data-id="${udhaar._id}"><i class="fas fa-check"></i></button>
+                             <button title="Send Reminder" data-action="remind-buyer" data-id="${udhaar._id}"><i class="fas fa-bell"></i></button>` : 
+                            ''}
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+    }
+    
+    function renderTransactionHistory() {
+        const tableBody = document.getElementById('transaction-history-body');
+        
+        if (transactionHistoryData.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 20px;">
+                        No transaction history found.
+                    </td>
+                </tr>
+            `;
+        } else {
+            tableBody.innerHTML = '';
+            
+            transactionHistoryData.forEach(function(transaction) {
+                const date = new Date(transaction.date).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+                
+                const paidDate = transaction.paidAt ? new Date(transaction.paidAt).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                }) : '';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${transaction.buyerName}</td>
+                    <td>${transaction.sellerName}</td>
+                    <td>${transaction.product}</td>
+                    <td>${transaction.quantity}</td>
+                    <td>₹ ${transaction.amount.toLocaleString('en-IN')}</td>
+                    <td><span class="status-badge status-${transaction.status}">${transaction.status.toUpperCase()}</span></td>
+                    <td>${date}${paidDate ? `<br><small>Paid: ${paidDate}</small>` : ''}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+    }
+    
+    function updatePagination(totalPages) {
+        const paginationContainer = document.getElementById('pagination');
+        const pageButtons = paginationContainer.querySelectorAll('button:not(#prev-page):not(#next-page)');
+        
+        pageButtons.forEach(function(btn) {
+            if (!btn.id) btn.remove();
+        });
+        
+        for (let i = 1; i <= totalPages; i++) {
+            const button = document.createElement('button');
+            button.textContent = i;
+            if (i === currentPage) {
+                button.classList.add('active');
+            }
+            button.addEventListener('click', function() {
+                currentPage = i;
+                renderCustomerTable();
+            });
+            
+            paginationContainer.insertBefore(button, document.getElementById('next-page'));
+        }
+        
+        document.getElementById('prev-page').disabled = currentPage === 1;
+        document.getElementById('next-page').disabled = currentPage === totalPages || totalPages === 0;
+    }
+    
+function showCustomerDetails(customer) {
+    const modal = document.getElementById('customer-modal');
+    const modalTitle = document.getElementById('customer-modal-title');
+    const detailName = document.getElementById('detail-name');
+    const detailContact = document.getElementById('detail-contact');
+    const detailBalance = document.getElementById('detail-balance');
+    const transactionList = document.getElementById('transaction-list');
+    
+    // Set customer details
+    modalTitle.textContent = `Customer Details - ${customer.name}`;
+    detailName.value = customer.name;
+    detailContact.value = `${customer.phone}${customer.email ? ` | ${customer.email}` : ''}`;
+    
+    const balanceClass = customer.balance > 0 ? 'positive' : 'negative';
+    const balanceText = customer.balance > 0 ? '(Owes You)' : '(You Owe)';
+    detailBalance.value = `₹ ${Math.abs(customer.balance).toLocaleString('en-IN')} ${balanceText}`;
+    detailBalance.className = `balance ${balanceClass}`;
+    
+    // Load transaction history
+    loadCustomerTransactions(customer._id, transactionList);
+    
+    modal.classList.add('show');
+}
+
+// Function to load customer-specific transactions
+async function loadCustomerTransactions(customerId, container) {
+    try {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+                <div class="loading" style="display: inline-block;"></div>
+                Loading transactions...
+            </div>
+        `;
+        
+        const transactions = await apiCall(`/transactions?limit=100`);
+        const customerTransactions = transactions.filter(tx => 
+            (tx.fromUser && tx.fromUser._id === customerId && tx.toUser && tx.toUser._id === currentUser._id) ||
+            (tx.toUser && tx.toUser._id === customerId && tx.fromUser && tx.fromUser._id === currentUser._id)
+        );
+        
+        if (customerTransactions.length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 20px; color: #666;">
+                    <i class="fas fa-receipt" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                    No transactions found for this customer.
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '';
+        customerTransactions.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .forEach(tx => {
+                const isCredit = tx.fromUser && tx.fromUser._id === currentUser._id;
+                const amountClass = isCredit ? 'given' : 'received';
+                const typeText = isCredit ? 'Udhaar Given' : 'Payment Received';
+                const date = new Date(tx.createdAt).toLocaleDateString('en-GB', {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+                
+                html += `
+                    <div class="transaction-item">
+                        <div>
+                            <div style="font-weight: 600;">${typeText}</div>
+                            <small style="color: #666;">${date}</small>
+                            ${tx.notes ? `<br><small>${tx.notes}</small>` : ''}
+                        </div>
+                        <div class="transaction-amount ${amountClass}">
+                            ₹ ${tx.amount.toLocaleString('en-IN')}
+                            <br>
+                            <span class="status-badge status-${tx.status}">${tx.status.toUpperCase()}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Error loading customer transactions:', error);
+        container.innerHTML = `
+            <div style="text-align: center; padding: 20px; color: #dc2626;">
+                <i class="fas fa-exclamation-triangle"></i>
+                Failed to load transactions
+                <br><small>${error.message || 'Please try again'}</small>
+            </div>
+        `;
+    }
+}
+
+
+    function showClaimDetails(claim) {
+        alert(`Claim Details:\n\nBuyer: ${claim.buyerName}\nAmount: ₹${claim.amount.toLocaleString('en-IN')}\nProduct: ${claim.product}\nQuantity: ${claim.quantity}\nStatus: ${claim.status}\nDate: ${new Date(claim.dateClaimed).toLocaleDateString()}\nNotes: ${claim.notes || 'None'}`);
+    }
+
+    function showUdhaarDetails(udhaar) {
+        const dueDate = udhaar.dueDate ? new Date(udhaar.dueDate).toLocaleDateString() : 'Not set';
+        const isOverdue = udhaar.dueDate && new Date(udhaar.dueDate) < new Date();
+        
+        alert(`Udhaar Details:\n\nBuyer: ${udhaar.buyerName}\nAmount Due: ₹${udhaar.amountDue.toLocaleString('en-IN')}\nProduct: ${udhaar.product}\nQuantity: ${udhaar.quantity}\nStatus: ${udhaar.paymentStatus}\nConfirmed: ${new Date(udhaar.dateConfirmed).toLocaleDateString()}\nDue Date: ${dueDate}${isOverdue ? ' (OVERDUE)' : ''}\nNotes: ${udhaar.notes || 'None'}`);
+    }
+
+    function showTransactionDetails(transaction) {
+        const paidDate = transaction.paidAt ? new Date(transaction.paidAt).toLocaleDateString() : 'Not paid yet';
+        
+        alert(`Transaction Details:\n\nAmount: ₹${transaction.amount}\nStatus: ${transaction.status}\nDate: ${new Date(transaction.createdAt).toLocaleDateString()}\nPaid Date: ${paidDate}\nNotes: ${transaction.notes || 'None'}`);
+    }
+    
+    function sendReminder(customer) {
+        console.log(`Sending reminder to ${customer.name} at ${customer.phone}`);
+        showToast(`Payment reminder sent to ${customer.name}`, 'success');
+    }
+
+    function sendPaymentReminder(udhaar) {
+        console.log(`Sending payment reminder for ₹${udhaar.amountDue} to ${udhaar.buyerName}`);
+        showToast(`Payment reminder sent to ${udhaar.buyerName}`, 'success');
+    }
+    
+    function showToast(message, type) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 
+                             type === 'error' ? 'fa-exclamation-circle' : 
+                             type === 'warning' ? 'fa-exclamation-triangle' : 
+                             'fa-info-circle'}"></i>
+            <span>${message}</span>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 10);
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 300);
+        }, 3000);
+    }
+</script>
+</body>
+</html>

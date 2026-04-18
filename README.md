@@ -131,7 +131,6 @@ To provide a **digital solution for local shopkeepers** to manage their udhaar s
 ## 👨‍💻 Author
 
 **Vaishnavi Khandelwal**
-📧 *[your email or portfolio link]*
 
 ---
 
@@ -140,12 +139,3 @@ To provide a **digital solution for local shopkeepers** to manage their udhaar s
 This project is licensed under the **MIT License** — you are free to use, modify, and distribute it with attribution.
 
 ---
-
-### ⭐ If you like this project, consider giving it a star on GitHub!
-
-```
-
----
-
-Would you like me to make a **README version with images and badges** (like “Made with Node.js”, “MongoDB Atlas”, “MIT License”, etc.) for better presentation on GitHub?
-```
